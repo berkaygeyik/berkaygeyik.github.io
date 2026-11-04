@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+
+# private, local-only notes and documents (not published)
+/_private/
+/*.pdf

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Berkay Geyik · Frontend &amp; Fullstack Developer</title>
+    <meta
+      name="description"
+      content="Berkay Geyik is a frontend and fullstack developer based in Munich. React, TypeScript and Node, with an interest in LLMs. Open to new roles."
+    />
+    <meta name="author" content="Berkay Geyik" />
+    <meta name="theme-color" content="#14172e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Berkay Geyik — frontend and fullstack developer" />
+    <meta
+      property="og:description"
+      content="Frontend and fullstack web apps with React and TypeScript, and an interest in LLMs. Based in Munich, open to new roles."
+    />
+    <meta property="og:url" content="https://berkaygeyik.github.io/" />
+    <meta property="og:image" content="https://berkaygeyik.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://berkaygeyik.github.io/og.png" />
+    <link rel="canonical" href="https://berkaygeyik.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem('bg-theme')
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6efe0' : '#14172e')
+        } catch (e) {}
+      })()
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Berkay Geyik",
+        "jobTitle": "Frontend & Fullstack Developer",
+        "email": "mailto:berkaygeyik16@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Munich", "addressCountry": "DE" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Technical University of Munich" },
+          { "@type": "CollegeOrUniversity", "name": "Hacettepe University" }
+        ],
+        "sameAs": [
+          "https://github.com/berkaygeyik",
+          "https://www.linkedin.com/in/berkay-geyik-8367551a3/"
+        ],
+        "knowsAbout": ["React", "TypeScript", "Three.js", "WebGL", "GraphQL", "Node.js", "LLMs"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Berkay Geyik — Frontend &amp; Fullstack Developer in Munich. This site needs JavaScript. Reach me at
+        berkaygeyik16@gmail.com.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
