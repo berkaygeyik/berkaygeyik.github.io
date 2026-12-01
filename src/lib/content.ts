@@ -2,7 +2,7 @@
  * All copy and structured content for the site.
  */
 
-export type Cover = 'cafe' | 'scheduler' | 'thesis' | 'carotid' | 'graphics'
+export type Cover = 'cafe' | 'cafeapp' | 'loyalty' | 'thesis' | 'carotid' | 'graphics'
 
 export interface Shot {
   src: string
@@ -25,6 +25,14 @@ export interface Project {
   outcome?: string
   /** Big numbers for the card (used by the thesis). */
   highlights?: { value: string; label: string }[]
+  /** What it does, shown as small numbered tiles. */
+  parts?: { title: string; text: string }[]
+  /** One decision worth explaining: a label and a short text, shown in a panel. */
+  note?: { label: string; text: string }
+  /** What comes next, in one sentence. */
+  next?: string
+  /** True when the cover is a drawn sketch of the idea, not a real screenshot. */
+  sketch?: boolean
   stack?: string
   /** Real screenshots. The first one is the big picture; without any, a drawn cover is used. */
   shots?: Shot[]
@@ -51,14 +59,29 @@ export const FEATURED: Project[] = [
     links: [{ label: 'Live site', href: 'https://cays-website.vercel.app' }],
   },
   {
-    id: 'scheduler',
-    file: 'shift-scheduler.app',
-    title: 'Shift Scheduler',
-    kind: 'Side project · ongoing',
-    status: 'Ongoing project',
+    id: 'cafeapp',
+    file: 'cafe-app.app',
+    title: 'Café management app',
+    kind: 'Product project · in development',
+    status: 'In development',
     description:
-      'A planner for weekly shifts, aimed at businesses that run several branches. So far it has login, employee availability and a drag-and-drop weekly schedule, plus a simple auto-fill to try out the scheduling logic. I am still building it, so there is no live demo yet and the technical direction is still open.',
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/berkaygeyik/shift-scheduler' }],
+      'A web app for planning shifts and managing the team in small cafés. It comes from my own work behind the counter: plans live in Excel and WhatsApp, the hard shifts end up unevenly spread, rest times get missed and everyone’s availability is scattered across chats. The idea, the product design and the full-stack build are mine. A partner looks after the legal and data-protection side. It is not live yet: everything runs on made-up demo data while a pilot is being prepared.',
+    parts: [
+      { title: 'Plan editor', text: 'Week and month plans as one simple table, quick to fill in from the keyboard.' },
+      { title: 'Live rule check', text: 'Rest times, hour limits, availability and minimum staffing are checked while you plan, each problem with a suggested fix.' },
+      { title: 'Plan proposal', text: 'A full plan in a few seconds, with the hard and weekend shifts spread fairly.' },
+      { title: 'Swaps and cover', text: 'Finding a substitute and swapping shifts, also between branches.' },
+      { title: 'Import and share', text: 'Bring in old plans from PDF, Excel or a photo. Share the result as a message, an image or a link.' },
+      { title: 'Privacy first', text: 'German and English, works on a phone, two-factor login. Built around German data protection, with EU hosting planned.' },
+    ],
+    note: {
+      label: 'A decision I made',
+      text: 'I first let a language model write the plan. It took one to two minutes, ran into usage limits, still broke rules and meant sending staff data out. So I wrote a rule-based search that checks every candidate against the rules. It finishes in seconds, gives the same plan for the same input and keeps the data where it is. A language model is now only an optional helper for reading messy chat messages.',
+    },
+    next: 'A pilot next to the current Excel plan, then a mobile version.',
+    sketch: true,
+    stack: 'React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express, PostgreSQL',
+    links: [],
   },
   {
     id: 'thesis',
@@ -137,9 +160,14 @@ export interface SmallProject {
   title: string
   kind: string
   line: string
+  status?: string
   stack?: string
   shots?: Shot[]
   links: { label: string; href: string }[]
+  /** True when the cover is a drawn sketch of the idea, not a real screenshot. */
+  sketch?: boolean
+  /** one decision worth explaining */
+  note?: { label: string; text: string }
   /** one or two sentences on how it went, shown in a small panel */
   outcome?: string
   /** what is still open */
@@ -147,6 +175,22 @@ export interface SmallProject {
 }
 
 export const MORE: SmallProject[] = [
+  {
+    id: 'loyalty',
+    file: 'my-customer-space.app',
+    title: 'My Customer Space',
+    kind: 'Team project · in development',
+    status: 'In development',
+    line: 'A digital loyalty card for cafés that needs no app. A guest scans a QR code, signs up in about half a minute and gets a stamp card in Apple Wallet or in the browser. The owner sees who the customers are, sends campaigns and sees what they bring in. In the team I wrote the product spec and the architecture, and I build the full stack. The design is approved and the first version is in development on a test setup with made-up data. I have moved most of my focus to the café app, but this one keeps moving.',
+    note: {
+      label: 'A choice I made',
+      text: 'Apple Wallet alone would leave out everyone with an Android phone, so every card also works as a web card. There is no link to the till, so the revenue numbers are shown as estimates and labelled that way.',
+    },
+    next: 'Finish testing, have the legal texts reviewed, then a pilot in a real café.',
+    sketch: true,
+    stack: 'Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma, PostgreSQL',
+    links: [],
+  },
   {
     id: 'carotid',
     file: 'carotid-tracking.zip',

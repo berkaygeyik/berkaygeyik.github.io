@@ -43,12 +43,18 @@ const COMMANDS = [
 
 const OPEN_TARGETS = ['projects', 'about', 'contact', 'impressum', 'cv', 'thesis', 'game', 'terminal', 'readme', 'notes', 'github', 'linkedin', 'mail', 'computer']
 const FILES = ['about.md', 'background.txt', 'contact.txt', 'skills.txt', 'readme.txt', 'notes.txt', 'projects/', 'cv/', 'commitman.exe']
+const pick = (id: string) => [...FEATURED, ...MORE].find((p) => p.id === id)!
+const entryOf = (id: string) => {
+  const p = pick(id)
+  return { title: p.title, text: 'description' in p ? p.description : p.line, link: p.links[0]?.href }
+}
 const SLUGS: Record<string, { title: string; text: string; link?: string }> = {
-  cafe: { title: FEATURED[0].title, text: FEATURED[0].description, link: FEATURED[0].links[0]?.href },
-  scheduler: { title: FEATURED[1].title, text: FEATURED[1].description, link: FEATURED[1].links[0]?.href },
-  thesis: { title: FEATURED[2].title, text: FEATURED[2].description, link: FEATURED[2].links[0]?.href },
-  'toxic-man': { title: MORE[0].title, text: MORE[0].line, link: MORE[0].links[0]?.href },
-  carotid: { title: MORE[1].title, text: MORE[1].line, link: MORE[1].links[0]?.href },
+  cafe: entryOf('cafe'),
+  'cafe-app': entryOf('cafeapp'),
+  thesis: entryOf('thesis'),
+  'my-customer-space': entryOf('loyalty'),
+  'toxic-man': entryOf('graphics'),
+  carotid: entryOf('carotid'),
 }
 
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (

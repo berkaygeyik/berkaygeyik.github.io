@@ -37,28 +37,35 @@ export function ProjectsWin() {
               <span className="font-semibold text-fg">Built with</span> {p.stack}
             </p>
           )}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {p.links.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="btn btn-primary !px-3 !py-1.5 !text-sm">
-                {l.label} ↗
-              </a>
-            ))}
-          </div>
+          {p.links.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              {p.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="btn btn-primary !px-3 !py-1.5 !text-sm">
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </article>
       ))}
       <h3 className="text-lg">Also</h3>
       <ul className="space-y-3">
         {MORE.map((p) => (
           <li key={p.id}>
-            <p className="font-display text-lg font-bold">{p.title}</p>
-            <p className="text-[0.95rem]">{p.line}</p>
-            <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-              {p.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="link text-sm font-semibold">
-                  {l.label} ↗
-                </a>
-              ))}
+            <p className="flex flex-wrap items-center gap-2">
+              <span className="font-display text-lg font-bold">{p.title}</span>
+              {p.status && <span className="tag !py-0 !text-sm">{p.status}</span>}
             </p>
+            <p className="text-[0.95rem]">{p.line}</p>
+            {p.links.length > 0 && (
+              <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                {p.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="link text-sm font-semibold">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </p>
+            )}
           </li>
         ))}
       </ul>

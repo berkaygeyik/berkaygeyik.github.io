@@ -5,7 +5,8 @@ export function CoverArt({ kind }: { kind: Cover }) {
   return (
     <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-hidden preserveAspectRatio="xMidYMid meet">
       {kind === 'cafe' && <Cafe />}
-      {kind === 'scheduler' && <Scheduler />}
+      {kind === 'cafeapp' && <CafeApp />}
+      {kind === 'loyalty' && <Loyalty />}
       {kind === 'thesis' && <Thesis />}
       {kind === 'carotid' && <Carotid />}
       {kind === 'graphics' && <Graphics />}
@@ -35,35 +36,87 @@ function Cafe() {
   )
 }
 
-function Scheduler() {
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  const filled: Record<string, 'a' | 'b'> = { '0-0': 'a', '1-0': 'b', '3-0': 'a', '5-0': 'b', '2-1': 'a', '6-1': 'a', '4-2': 'b', '0-3': 'b', '3-3': 'a' }
+function CafeApp() {
+  // a drawn sketch: a plan table, with a rule-check popover over it
+  const cells = ['a', 'b', '', 'a', '', '', 'a', 'w', '', 'b', 'b', '', 'a', '', 'a', '', 'a', '', 'b', '']
   return (
     <>
       <rect x="-600" y="-600" width="1600" height="1460" fill="var(--surface-2)" />
-      <rect x="22" y="24" width="356" height="212" rx="6" fill="var(--bg)" stroke="var(--hair-strong)" strokeWidth="1.5" />
-      {days.map((d, i) => (
-        <text key={d} x={36 + i * 48} y="52" fontSize="10" fill="var(--muted)" fontFamily="var(--font-mono)">
-          {d}
-        </text>
+      <rect x="40" y="28" width="320" height="204" rx="12" className="fill-surface stroke-line" strokeWidth="3" />
+      <path d="M40 40a12 12 0 0 1 12-12h296a12 12 0 0 1 12 12v22H40Z" className="fill-bg stroke-line" strokeWidth="3" />
+      <circle cx="60" cy="45" r="5" className="fill-accent" />
+      <circle cx="78" cy="45" r="5" className="fill-hi stroke-line" strokeWidth={2} />
+      <rect x="52" y="76" width="54" height="144" rx="8" className="fill-bg" />
+      <rect x="60" y="88" width="34" height="7" rx="3.5" className="fill-accent" />
+      <rect x="60" y="106" width="30" height="6" rx="3" className="fill-line" />
+      <rect x="60" y="122" width="34" height="6" rx="3" className="fill-line" />
+      <rect x="60" y="138" width="26" height="6" rx="3" className="fill-line" />
+      {[0, 1, 2, 3, 4].map((c) => (
+        <rect key={c} x={120 + c * 40} y="74" width="28" height="5" rx="2.5" className="fill-line" opacity="0.5" />
       ))}
-      {Array.from({ length: 4 }).map((_, r) =>
-        days.map((_, c) => {
-          const f = filled[`${c}-${r}`]
+      {cells.map((k, i) => {
+        const c = i % 5
+        const r = Math.floor(i / 5)
+        const x = 116 + c * 40
+        const y = 88 + r * 34
+        if (k === 'w') return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className="fill-hi stroke-accent" strokeWidth="2.5" strokeDasharray="4 3" />
+        return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className={k === 'a' ? 'fill-accent' : k === 'b' ? 'fill-line' : 'fill-bg'} />
+      })}
+      <rect x="244" y="156" width="136" height="70" rx="10" className="fill-line" />
+      <rect x="238" y="150" width="136" height="70" rx="10" className="fill-surface stroke-line" strokeWidth="3" />
+      <circle cx="254" cy="168" r="8" className="fill-accent" />
+      <path d="M250 168l3 3 6-6" fill="none" className="stroke-surface" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="270" y="163" width="86" height="7" rx="3.5" className="fill-line" />
+      <rect x="270" y="174" width="56" height="6" rx="3" className="fill-bg" />
+      <path d="M246 206l8-14 8 14Z" className="fill-hi stroke-line" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="270" y="194" width="80" height="7" rx="3.5" className="fill-line" />
+      <rect x="270" y="205" width="48" height="6" rx="3" className="fill-bg" />
+    </>
+  )
+}
+
+function Loyalty() {
+  // a drawn sketch: a phone with a stamp card, and a scan code that leads to it
+  const qr = ['111010111', '101011101', '111011111', '010110010', '101001101', '011101010', '111010101', '101111011', '111001101']
+  return (
+    <>
+      <rect x="-600" y="-600" width="1600" height="1460" className="fill-hi" />
+      <rect x="112" y="20" width="124" height="220" rx="18" className="fill-surface stroke-line" strokeWidth="3" />
+      <rect x="154" y="29" width="40" height="6" rx="3" className="fill-bg" />
+      <rect x="124" y="48" width="100" height="84" rx="10" className="fill-accent" />
+      <rect x="134" y="58" width="52" height="7" rx="3.5" className="fill-surface" />
+      {[0, 1, 2, 3].map((c) =>
+        [0, 1].map((r) => {
+          const on = r * 4 + c < 5
           return (
-            <rect
-              key={`${r}-${c}`}
-              x={32 + c * 48}
-              y={62 + r * 42}
-              width="42"
-              height="36"
-              rx="3"
-              fill={f === 'a' ? 'var(--accent)' : f === 'b' ? 'var(--fg)' : 'var(--surface-2)'}
+            <circle
+              key={`${c}-${r}`}
+              cx={140 + c * 22}
+              cy={90 + r * 24}
+              r="9"
+              className={on ? 'fill-surface' : 'stroke-surface'}
+              fill={on ? undefined : 'none'}
+              strokeWidth="2"
+              strokeDasharray={on ? undefined : '3 3'}
+              opacity={on ? 1 : 0.7}
             />
           )
         }),
       )}
-      <rect x="176" y="146" width="42" height="36" rx="3" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="4 3" />
+      <rect x="124" y="146" width="100" height="8" rx="4" className="fill-bg" />
+      <rect x="124" y="162" width="70" height="8" rx="4" className="fill-bg" />
+      <rect x="124" y="188" width="100" height="36" rx="10" className="fill-bg" />
+      <rect x="136" y="202" width="60" height="7" rx="3.5" className="fill-line" />
+      <rect x="262" y="64" width="104" height="124" rx="10" className="fill-line" transform="translate(5 5)" />
+      <rect x="262" y="64" width="104" height="124" rx="10" className="fill-surface stroke-line" strokeWidth="3" />
+      {qr.map((row, r) =>
+        row.split('').map((v, c) =>
+          v === '1' ? <rect key={`${r}-${c}`} x={281 + c * 7} y={76 + r * 7} width="7" height="7" className="fill-line" /> : null,
+        ),
+      )}
+      <rect x="281" y="150" width="66" height="7" rx="3.5" className="fill-line" />
+      <rect x="281" y="163" width="40" height="6" rx="3" className="fill-bg" />
+      <path d="M260 118C250 118 246 108 238 100" fill="none" className="stroke-accent" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 5" />
     </>
   )
 }

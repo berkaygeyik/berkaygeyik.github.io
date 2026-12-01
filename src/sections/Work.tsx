@@ -18,7 +18,8 @@ const GOAL_ICONS: ReactNode[] = [
 /** Each project card gets its own hue. */
 const TONES: Record<string, string> = {
   cafe: 'var(--tone-pink)',
-  scheduler: 'var(--tone-blue)',
+  cafeapp: 'var(--tone-yellow)',
+  loyalty: 'var(--tone-mint)',
   thesis: 'var(--tone-purple)',
   graphics: 'var(--tone-blue)',
   carotid: 'var(--tone-lilac)',
@@ -43,6 +44,45 @@ function Status({ children }: { children: ReactNode }) {
       <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: 'var(--tone-mint)' }} />
       {children}
     </span>
+  )
+}
+
+/** A drawn cover is a sketch of the idea, so say so. */
+function SketchNote() {
+  return <p className="mt-2 text-sm text-muted">Drawn sketch of the idea, not the real design. The design is still being worked on.</p>
+}
+
+function Note({ label, children, tone }: { label: string; children: ReactNode; tone: string }) {
+  return (
+    <div className="panel mt-6 border-l-[6px] p-4" style={{ borderLeftColor: tone }}>
+      <p className="label">{label}</p>
+      <p className="mt-1 font-medium">{children}</p>
+    </div>
+  )
+}
+
+function Parts({ parts, tone }: { parts: { title: string; text: string }[]; tone: string }) {
+  return (
+    <div>
+      <p className="label">What it does</p>
+      <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        {parts.map((t, i) => (
+          <li key={t.title} className="panel flex items-start gap-3 p-3">
+            <span
+              aria-hidden
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-line font-mono text-sm font-bold text-[#1b1e3a]"
+              style={{ background: tone }}
+            >
+              {i + 1}
+            </span>
+            <span className="min-w-0">
+              <span className="block font-semibold leading-tight">{t.title}</span>
+              <span className="mt-1 block text-sm leading-snug text-muted">{t.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -139,7 +179,7 @@ export function Work() {
     <Section id="work" index="01" label="Work" band tone="var(--tone-pink)">
       <h2 className="text-4xl sm:text-6xl">Things I’ve built</h2>
       <p className="mt-5 max-w-2xl text-lg text-muted">
-        A café website, a shift planner I am still building, and my master’s thesis on language models.
+        A café website, a café management app I am building, and my master’s thesis on language models.
       </p>
 
       <div className="mt-12 space-y-8 sm:space-y-10">
@@ -159,7 +199,15 @@ export function Work() {
                       ))}
                     </ul>
                   ) : (
-                    <Shots kind={p.id} shots={p.shots} />
+                    <>
+                      <Shots kind={p.id} shots={p.shots} />
+                      {p.sketch && !p.shots?.length && <SketchNote />}
+                    </>
+                  )}
+                  {p.parts && (
+                    <div className="mt-6 hidden lg:block">
+                      <Parts parts={p.parts} tone={tone} />
+                    </div>
                   )}
                   {p.goals && (
                     <div className="mt-6">
@@ -191,22 +239,32 @@ export function Work() {
                   </div>
                   <h3 className="mt-3 text-3xl sm:text-4xl">{p.title}</h3>
                   <p className="mt-4">{p.description}</p>
-                  {p.outcome && (
-                    <div className="panel mt-6 border-l-[6px] p-4" style={{ borderLeftColor: tone }}>
-                      <p className="label">Result</p>
-                      <p className="mt-1 font-medium">{p.outcome}</p>
-                    </div>
+                  {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
+                  {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
+                  {p.next && (
+                    <p className="mt-4 text-sm text-muted">
+                      <span className="label">Next · </span>
+                      {p.next}
+                    </p>
                   )}
                   {p.stack && (
                     <div className="mt-6">
                       <Stack text={p.stack} tone={tone} />
                     </div>
                   )}
-                  <div className="mt-7">
-                    <Links links={p.links} />
-                  </div>
+                  {p.links.length > 0 && (
+                    <div className="mt-7">
+                      <Links links={p.links} />
+                    </div>
+                  )}
                 </div>
               </div>
+
+              {p.parts && (
+                <div className="mt-10 border-t border-hair pt-8 lg:hidden">
+                  <Parts parts={p.parts} tone={tone} />
+                </div>
+              )}
 
               {p.id === 'thesis' && (
                 <div className="mt-10 border-t border-hair pt-8">
@@ -231,18 +289,18 @@ export function Work() {
               <div className={`grid gap-x-10 gap-y-8 lg:grid-cols-2 ${p.id === 'carotid' ? 'items-stretch' : 'items-start'}`}>
                 <div className="flex flex-col">
                   <Shots kind={p.id} shots={p.shots} ratio={p.id === 'carotid' ? 'aspect-video' : undefined} />
+                  {p.sketch && !p.shots?.length && <SketchNote />}
                   {p.id === 'carotid' && <CarotidSteps />}
                 </div>
                 <div>
-                  <p className="label">{p.kind}</p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <p className="label">{p.kind}</p>
+                    {p.status && <Status>{p.status}</Status>}
+                  </div>
                   <h4 className="mt-3 text-3xl sm:text-4xl">{p.title}</h4>
                   <p className="mt-4">{p.line}</p>
-                  {p.outcome && (
-                    <div className="panel mt-6 border-l-[6px] p-4" style={{ borderLeftColor: tone }}>
-                      <p className="label">Result</p>
-                      <p className="mt-1 font-medium">{p.outcome}</p>
-                    </div>
-                  )}
+                  {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
+                  {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
                   {p.next && (
                     <p className="mt-4 text-sm text-muted">
                       <span className="label">Still open · </span>
@@ -254,9 +312,11 @@ export function Work() {
                       <Stack text={p.stack} tone={tone} />
                     </div>
                   )}
-                  <div className="mt-7">
-                    <Links links={p.links} />
-                  </div>
+                  {p.links.length > 0 && (
+                    <div className="mt-7">
+                      <Links links={p.links} />
+                    </div>
+                  )}
                 </div>
               </div>
               {p.id === 'carotid' && (
