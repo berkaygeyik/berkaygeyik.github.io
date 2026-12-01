@@ -25,6 +25,8 @@ export interface Project {
   outcome?: string
   /** Big numbers for the card (used by the thesis). */
   highlights?: { value: string; label: string }[]
+  /** Two or three sentences for the small card. */
+  short?: string
   /** What it does, shown as small numbered tiles. */
   parts?: { title: string; text: string }[]
   /** One decision worth explaining: a label and a short text, shown in a panel. */
@@ -40,24 +42,6 @@ export interface Project {
 }
 
 export const FEATURED: Project[] = [
-  {
-    id: 'cafe',
-    file: 'cays-website.exe',
-    title: 'Website for the café Cays',
-    kind: 'Café website · 2026',
-    status: 'Live',
-    description:
-      'A website for a café, built from the first call to launch. It has a full-screen hero with the café’s own photos, a menu organised into eight categories, and two forms: one to reserve a table and one for event requests. I worked with the owner on what the site needed, the design and the content. It is multilingual (German and English).',
-    goals: ['Promote the café', 'Show the menu', 'Stand out', 'Look professional'],
-    outcome: 'The owner is happy with the result.',
-    stack: 'React, TypeScript, Tailwind CSS, Vercel',
-    shots: [
-      { src: '/images/cays/hero.jpg', alt: 'The Cays website hero: the café interior with the logo and the line “A cozy spot for breakfast, coffee, ice cream and sweet moments.”' },
-      { src: '/images/cays/menu-categories.jpg', alt: 'The Cays menu page with category cards for breakfast, pans, toasties, waffles, cakes and hot drinks.' },
-      { src: '/images/cays/menu-preview.jpg', alt: 'The menu preview on the Cays home page: featured categories and a photo grid.' },
-    ],
-    links: [{ label: 'Live site', href: 'https://cays-website.vercel.app' }],
-  },
   {
     id: 'cafeapp',
     file: 'cafe-app.app',
@@ -82,6 +66,53 @@ export const FEATURED: Project[] = [
     sketch: true,
     stack: 'React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express, PostgreSQL',
     links: [],
+  },
+  {
+    id: 'loyalty',
+    file: 'my-customer-space.app',
+    title: 'My Customer Space',
+    kind: 'Team project · in development',
+    status: 'In development',
+    short:
+      'A digital loyalty card for cafés that needs no app: guests scan a QR code and get a stamp card in Apple Wallet or the browser, owners see their customers and send campaigns. A team project where I wrote the spec and the architecture and build the full stack.',
+    description:
+      'A digital loyalty card for cafés that needs no app. A guest scans a QR code, signs up in about half a minute and gets a stamp card in Apple Wallet or in the browser. The owner sees who the customers are, sends campaigns and sees what they bring in. In the team I wrote the product spec and the architecture, and I build the full stack. The design is approved and the first version is in development on a test setup with made-up data. I have moved most of my focus to the café app, but this one keeps moving.',
+    parts: [
+      { title: 'Wallet or web card', text: 'An Apple Wallet card, or a web card for everyone else, with a stamp view that fills up.' },
+      { title: 'Scan at the counter', text: 'The barista scans the guest’s QR code from a phone.' },
+      { title: 'Customer groups', text: 'Guests are sorted automatically: new, regular, VIP, occasional and inactive.' },
+      { title: 'Campaigns', text: 'One-click campaign templates by Wallet, email or SMS, with consent and frequency limits.' },
+      { title: 'Estimated impact', text: 'Statistics and a revenue estimate, clearly labelled as an estimate.' },
+      { title: 'Roles and privacy', text: 'Owner, manager and staff see different things. Built around German data protection, with consent per channel.' },
+    ],
+    note: {
+      label: 'A choice I made',
+      text: 'Apple Wallet alone would leave out everyone with an Android phone, so every card also works as a web card. There is no link to the till, so the revenue numbers are shown as estimates and labelled that way.',
+    },
+    next: 'Finish testing, have the legal texts reviewed, then a pilot in a real café.',
+    sketch: true,
+    stack: 'Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma, PostgreSQL',
+    links: [],
+  },
+  {
+    id: 'cafe',
+    file: 'cays-website.exe',
+    title: 'Website for the café Cays',
+    kind: 'Café website · 2026',
+    status: 'Live',
+    short:
+      'A website for a café, built from the first call to launch: a full-screen hero, a menu in eight categories, forms for table and event requests, in German and English. I worked with the owner on what it needed, the design and the content.',
+    description:
+      'A website for a café, built from the first call to launch. It has a full-screen hero with the café’s own photos, a menu organised into eight categories, and two forms: one to reserve a table and one for event requests. I worked with the owner on what the site needed, the design and the content. It is multilingual (German and English).',
+    goals: ['Promote the café', 'Show the menu', 'Stand out', 'Look professional'],
+    outcome: 'The owner is happy with the result.',
+    stack: 'React, TypeScript, Tailwind CSS, Vercel',
+    shots: [
+      { src: '/images/cays/hero.jpg', alt: 'The Cays website hero: the café interior with the logo and the line “A cozy spot for breakfast, coffee, ice cream and sweet moments.”' },
+      { src: '/images/cays/menu-categories.jpg', alt: 'The Cays menu page with category cards for breakfast, pans, toasties, waffles, cakes and hot drinks.' },
+      { src: '/images/cays/menu-preview.jpg', alt: 'The menu preview on the Cays home page: featured categories and a photo grid.' },
+    ],
+    links: [{ label: 'Live site', href: 'https://cays-website.vercel.app' }],
   },
   {
     id: 'thesis',
@@ -160,6 +191,8 @@ export interface SmallProject {
   title: string
   kind: string
   line: string
+  /** Two or three sentences for the small card. */
+  short?: string
   status?: string
   stack?: string
   shots?: Shot[]
@@ -176,26 +209,12 @@ export interface SmallProject {
 
 export const MORE: SmallProject[] = [
   {
-    id: 'loyalty',
-    file: 'my-customer-space.app',
-    title: 'My Customer Space',
-    kind: 'Team project · in development',
-    status: 'In development',
-    line: 'A digital loyalty card for cafés that needs no app. A guest scans a QR code, signs up in about half a minute and gets a stamp card in Apple Wallet or in the browser. The owner sees who the customers are, sends campaigns and sees what they bring in. In the team I wrote the product spec and the architecture, and I build the full stack. The design is approved and the first version is in development on a test setup with made-up data. I have moved most of my focus to the café app, but this one keeps moving.',
-    note: {
-      label: 'A choice I made',
-      text: 'Apple Wallet alone would leave out everyone with an Android phone, so every card also works as a web card. There is no link to the till, so the revenue numbers are shown as estimates and labelled that way.',
-    },
-    next: 'Finish testing, have the legal texts reviewed, then a pilot in a real café.',
-    sketch: true,
-    stack: 'Next.js, TypeScript, Tailwind CSS, shadcn/ui, Prisma, PostgreSQL',
-    links: [],
-  },
-  {
     id: 'carotid',
     file: 'carotid-tracking.zip',
     title: 'Carotid Artery Tracking',
     kind: 'Course project · Computer Aided Medical Procedures, TUM · 2024',
+    short:
+      'I adapted a transformer-based tracker to follow the carotid artery through ultrasound videos, from hand-made labels to an evaluation that renders the predictions as video. The best run reached 87.95% accuracy at 100% precision.',
     line: 'I adapted SeqTrack, a transformer-based tracker, to follow the carotid artery through ultrasound videos. The original labels covered plaques and arteries, so I added artery labels by hand in ImFusion, turned the masks into bounding boxes and cut the frames into 17 sequences (75% for training, 25% for testing). Then I trained the model from scratch, from pretrained weights and fine-tuned, and wrote an evaluation that renders the predictions as video.',
     outcome:
       'The goal was to cover the artery in every frame, so precision mattered as much as accuracy. Fine-tuning on boxes made 10% larger gave the best run: 87.95% accuracy at 100% precision.',

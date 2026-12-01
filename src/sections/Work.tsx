@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { CAROTID_RESULTS, CAROTID_STEPS, FEATURED, MORE } from '../lib/content'
+import type { Project, SmallProject } from '../lib/content'
 import { SITE } from '../lib/config'
 import { Shots } from '../components/Shots'
 import { ThesisDetails } from '../components/ThesisDetails'
@@ -128,7 +129,7 @@ function CarotidChart() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h5 className="text-lg font-bold">How the three models did (%)</h5>
+        <h4 className="text-lg font-bold">How the three models did (%)</h4>
         <div role="group" aria-label="Metric" className="inline-flex rounded-lg border-2 border-line bg-surface p-0.5 text-sm font-bold">
           {names.map((n, i) => (
             <button
@@ -174,106 +175,212 @@ function CarotidChart() {
   )
 }
 
+/** A small button that opens and closes extra detail, so a card stays short until someone wants more. */
+function Disclosure({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <div className="mt-6">
+      <button type="button" className="btn !px-3 !py-1.5 !text-sm" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? 'Hide' : label} <span aria-hidden>{open ? '▴' : '▾'}</span>
+      </button>
+      {open && (
+        <div id={id} className="mt-5">
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Goals({ goals }: { goals: string[] }) {
+  return (
+    <div>
+      <p className="label">What the site had to do</p>
+      <ul className="mt-3 grid grid-cols-2 gap-2.5">
+        {goals.map((g, gi) => (
+          <li key={g} className="panel flex items-center gap-2.5 p-2.5 text-sm font-medium">
+            <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line" style={{ background: GOAL_TONES[gi] }}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1b1e3a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {GOAL_ICONS[gi]}
+              </svg>
+            </span>
+            {g}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** A smaller card: cover, a short text, the stack and links. The rest opens on request. */
+function Compact({ p, n, as }: { p: Project | SmallProject; n: string; as?: 'li' }) {
+  const tone = TONES[p.id]
+  const text = p.short ?? ('description' in p ? p.description : p.line)
+  const goals = 'goals' in p ? p.goals : undefined
+  const parts = 'parts' in p ? p.parts : undefined
+  const next = p.next
+  const carotid = p.id === 'carotid'
+  const hasMore = !!(goals || parts || p.outcome || p.note || next || carotid || p.short)
+  const shots = p.shots?.slice(0, 1)
+  return (
+    <WinCard as={as} file={p.file} n={n} tone={tone} className="h-full" bodyClassName="p-5 sm:p-6">
+      <Shots kind={p.id} shots={shots} ratio={carotid ? 'aspect-video' : undefined} />
+      {p.sketch && !p.shots?.length && <SketchNote />}
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="label">{p.kind}</p>
+        {p.status && <Status>{p.status}</Status>}
+      </div>
+      <h3 className="mt-2 text-2xl sm:text-3xl">{p.title}</h3>
+      <p className="mt-3">{text}</p>
+      {p.stack && (
+        <div className="mt-5">
+          <Stack text={p.stack} tone={tone} />
+        </div>
+      )}
+      {p.links.length > 0 && (
+        <div className="mt-6">
+          <Links links={p.links} />
+        </div>
+      )}
+      {hasMore && (
+        <Disclosure label="Details">
+          <div className="space-y-6">
+            {p.short && <p>{'description' in p ? p.description : p.line}</p>}
+            {parts && <Parts parts={parts} tone={tone} />}
+            {goals && <Goals goals={goals} />}
+            {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
+            {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
+            {next && (
+              <p className="text-sm text-muted">
+                <span className="label">{carotid ? 'Still open' : 'Next'} · </span>
+                {next}
+              </p>
+            )}
+            {carotid && (
+              <>
+                <CarotidSteps />
+                <CarotidChart />
+              </>
+            )}
+          </div>
+        </Disclosure>
+      )}
+    </WinCard>
+  )
+}
+
+/** The two projects shown in full; everything else is a smaller card. */
+const LEAD = new Set(['cafeapp', 'thesis'])
+
+type Group = { kind: 'lead'; p: Project; n: string } | { kind: 'row'; items: { p: Project; n: string }[] }
+const groups: Group[] = []
+FEATURED.forEach((p, i) => {
+  const n = `0${i + 1}`
+  if (LEAD.has(p.id)) groups.push({ kind: 'lead', p, n })
+  else {
+    const last = groups[groups.length - 1]
+    if (last?.kind === 'row') last.items.push({ p, n })
+    else groups.push({ kind: 'row', items: [{ p, n }] })
+  }
+})
+
+/** A project shown in full: cover or numbers on the left, the story on the right. */
+function Lead({ p, n }: { p: Project; n: string }) {
+  const tone = TONES[p.id]
+  return (
+    <WinCard file={p.file} n={n} tone={tone}>
+      <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          {p.highlights ? (
+            <ul className="grid gap-3">
+              {p.highlights.map((h) => (
+                <li key={h.value} className="panel p-5">
+                  <span className="grad-text block whitespace-nowrap text-5xl font-bold leading-none tracking-tight">{h.value}</span>
+                  <span className="mt-2 block max-w-xs text-sm leading-snug text-muted">{h.label}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <>
+              <Shots kind={p.id} shots={p.shots} ratio={p.sketch && !p.shots?.length ? 'aspect-square' : undefined} />
+              {p.sketch && !p.shots?.length && <SketchNote />}
+            </>
+          )}
+          {p.goals && (
+            <div className="mt-6">
+              <Goals goals={p.goals} />
+            </div>
+          )}
+        </div>
+
+        <div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="label">{p.kind}</p>
+            {p.status && <Status>{p.status}</Status>}
+          </div>
+          <h3 className="mt-3 text-3xl sm:text-4xl">{p.title}</h3>
+          <p className="mt-4">{p.description}</p>
+          {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
+          {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
+          {p.next && (
+            <p className="mt-4 text-sm text-muted">
+              <span className="label">Next · </span>
+              {p.next}
+            </p>
+          )}
+          {p.stack && (
+            <div className="mt-6">
+              <Stack text={p.stack} tone={tone} />
+            </div>
+          )}
+          {p.links.length > 0 && (
+            <div className="mt-7">
+              <Links links={p.links} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {p.parts && (
+        <div className="mt-8 border-t border-hair pt-2">
+          <Disclosure label="What it does">
+            <Parts parts={p.parts} tone={tone} />
+          </Disclosure>
+        </div>
+      )}
+
+      {p.id === 'thesis' && (
+        <div className="mt-8 border-t border-hair pt-2">
+          <Disclosure label="The thesis in detail">
+            <ThesisDetails />
+          </Disclosure>
+        </div>
+      )}
+    </WinCard>
+  )
+}
+
 export function Work() {
   return (
     <Section id="work" index="01" label="Work" band tone="var(--tone-pink)">
       <h2 className="text-4xl sm:text-6xl">Things I’ve built</h2>
       <p className="mt-5 max-w-2xl text-lg text-muted">
-        A café website, a café management app I am building, and my master’s thesis on language models.
+        What I am building now, what is already live, and my master’s thesis on language models.
       </p>
 
       <div className="mt-12 space-y-8 sm:space-y-10">
-        {FEATURED.map((p, i) => {
-          const tone = TONES[p.id]
-          return (
-            <WinCard key={p.id} file={p.file} n={`0${i + 1}`} tone={tone}>
-              <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_0.95fr]">
-                <div>
-                  {p.highlights ? (
-                    <ul className="grid gap-3">
-                      {p.highlights.map((h) => (
-                        <li key={h.value} className="panel p-5">
-                          <span className="grad-text block whitespace-nowrap text-5xl font-bold leading-none tracking-tight">{h.value}</span>
-                          <span className="mt-2 block max-w-xs text-sm leading-snug text-muted">{h.label}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <>
-                      <Shots kind={p.id} shots={p.shots} />
-                      {p.sketch && !p.shots?.length && <SketchNote />}
-                    </>
-                  )}
-                  {p.parts && (
-                    <div className="mt-6 hidden lg:block">
-                      <Parts parts={p.parts} tone={tone} />
-                    </div>
-                  )}
-                  {p.goals && (
-                    <div className="mt-6">
-                      <p className="label">What the site had to do</p>
-                      <ul className="mt-3 grid grid-cols-2 gap-2.5">
-                        {p.goals.map((g, gi) => (
-                          <li key={g} className="panel flex items-center gap-2.5 p-2.5 text-sm font-medium">
-                            <span
-                              aria-hidden
-                              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line"
-                              style={{ background: GOAL_TONES[gi] }}
-                            >
-                              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1b1e3a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                {GOAL_ICONS[gi]}
-                              </svg>
-                            </span>
-                            {g}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <p className="label">{p.kind}</p>
-                    {p.status && <Status>{p.status}</Status>}
-                  </div>
-                  <h3 className="mt-3 text-3xl sm:text-4xl">{p.title}</h3>
-                  <p className="mt-4">{p.description}</p>
-                  {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
-                  {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
-                  {p.next && (
-                    <p className="mt-4 text-sm text-muted">
-                      <span className="label">Next · </span>
-                      {p.next}
-                    </p>
-                  )}
-                  {p.stack && (
-                    <div className="mt-6">
-                      <Stack text={p.stack} tone={tone} />
-                    </div>
-                  )}
-                  {p.links.length > 0 && (
-                    <div className="mt-7">
-                      <Links links={p.links} />
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {p.parts && (
-                <div className="mt-10 border-t border-hair pt-8 lg:hidden">
-                  <Parts parts={p.parts} tone={tone} />
-                </div>
-              )}
-
-              {p.id === 'thesis' && (
-                <div className="mt-10 border-t border-hair pt-8">
-                  <ThesisDetails />
-                </div>
-              )}
-            </WinCard>
-          )
-        })}
+        {groups.map((g) =>
+          g.kind === 'lead' ? (
+            <Lead key={g.p.id} p={g.p} n={g.n} />
+          ) : (
+            <div key={g.items[0].p.id} className="grid items-start gap-8 sm:gap-10 lg:grid-cols-2">
+              {g.items.map((it) => (
+                <Compact key={it.p.id} p={it.p} n={it.n} />
+              ))}
+            </div>
+          ),
+        )}
       </div>
 
       <div className="mt-20 flex items-center gap-4">
@@ -281,52 +388,10 @@ export function Work() {
         <span aria-hidden className="h-[3px] flex-1 rounded-full bg-line" />
         <span className="label hidden sm:block">Side projects and earlier work</span>
       </div>
-      <ul className="mt-10 space-y-8 sm:space-y-10">
-        {MORE.map((p, i) => {
-          const tone = TONES[p.id]
-          return (
-            <WinCard as="li" key={p.id} file={p.file} n={`0${FEATURED.length + i + 1}`} tone={tone}>
-              <div className={`grid gap-x-10 gap-y-8 lg:grid-cols-2 ${p.id === 'carotid' ? 'items-stretch' : 'items-start'}`}>
-                <div className="flex flex-col">
-                  <Shots kind={p.id} shots={p.shots} ratio={p.id === 'carotid' ? 'aspect-video' : undefined} />
-                  {p.sketch && !p.shots?.length && <SketchNote />}
-                  {p.id === 'carotid' && <CarotidSteps />}
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <p className="label">{p.kind}</p>
-                    {p.status && <Status>{p.status}</Status>}
-                  </div>
-                  <h4 className="mt-3 text-3xl sm:text-4xl">{p.title}</h4>
-                  <p className="mt-4">{p.line}</p>
-                  {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
-                  {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}
-                  {p.next && (
-                    <p className="mt-4 text-sm text-muted">
-                      <span className="label">Still open · </span>
-                      {p.next}
-                    </p>
-                  )}
-                  {p.stack && (
-                    <div className="mt-6">
-                      <Stack text={p.stack} tone={tone} />
-                    </div>
-                  )}
-                  {p.links.length > 0 && (
-                    <div className="mt-7">
-                      <Links links={p.links} />
-                    </div>
-                  )}
-                </div>
-              </div>
-              {p.id === 'carotid' && (
-                <div className="mt-10 border-t border-hair pt-8">
-                  <CarotidChart />
-                </div>
-              )}
-            </WinCard>
-          )
-        })}
+      <ul className="mt-10 grid items-start gap-8 sm:gap-10 lg:grid-cols-2">
+        {MORE.map((p, i) => (
+          <Compact key={p.id} p={p} n={`0${FEATURED.length + i + 1}`} as="li" />
+        ))}
       </ul>
 
       <a
