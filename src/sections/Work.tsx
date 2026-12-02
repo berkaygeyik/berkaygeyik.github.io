@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { CAROTID_RESULTS, CAROTID_STEPS, FEATURED, MORE } from '../lib/content'
 import type { Project, SmallProject } from '../lib/content'
@@ -98,7 +98,10 @@ function Links({ links }: { links: { label: string; href: string }[] }) {
           rel="noreferrer noopener"
           className={i === 0 ? 'btn btn-primary' : 'btn'}
         >
-          {l.label} ↗
+          {l.label}{' '}
+          <span aria-hidden className="arrow">
+            ↗
+          </span>
         </a>
       ))}
     </div>
@@ -182,14 +185,58 @@ function Disclosure({ label, children }: { label: string; children: ReactNode })
   return (
     <div className="mt-6">
       <button type="button" className="btn !px-3 !py-1.5 !text-sm" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        {open ? 'Hide' : label} <span aria-hidden>{open ? '▴' : '▾'}</span>
+        {open ? 'Hide' : label}
+        <span aria-hidden className="chev" data-open={open}>
+          ▾
+        </span>
       </button>
-      {open && (
-        <div id={id} className="mt-5">
-          {children}
+      <div id={id} className="disclose" data-open={open}>
+        <div>
+          <div className="pt-5">{children}</div>
         </div>
-      )}
+      </div>
     </div>
+  )
+}
+
+/** Numbers in a text count up from zero once when they come into view (still, if motion is reduced). */
+function CountText({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [shown, setShown] = useState(text)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const zero = text.replace(/\d+(?:\.\d+)?/g, (m) => (0).toFixed(m.includes('.') ? m.split('.')[1].length : 0))
+    setShown(zero)
+    let raf = 0
+    const io = new IntersectionObserver(
+      (e) => {
+        if (!e[0]?.isIntersecting) return
+        io.disconnect()
+        const t0 = performance.now()
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / 1100)
+          const eased = 1 - Math.pow(1 - k, 3)
+          setShown(text.replace(/\d+(?:\.\d+)?/g, (m) => (parseFloat(m) * eased).toFixed(m.includes('.') ? m.split('.')[1].length : 0)))
+          if (k < 1) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [text])
+  return (
+    <span ref={ref}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="tabular-nums">
+        {shown}
+      </span>
+    </span>
   )
 }
 
@@ -296,7 +343,7 @@ function Lead({ p, n }: { p: Project; n: string }) {
             <ul className="grid gap-3">
               {p.highlights.map((h) => (
                 <li key={h.value} className="panel p-5">
-                  <span className="grad-text block whitespace-nowrap text-5xl font-bold leading-none tracking-tight">{h.value}</span>
+                  <span className="grad-text block whitespace-nowrap text-5xl font-bold leading-none tracking-tight"><CountText text={h.value} /></span>
                   <span className="mt-2 block max-w-xs text-sm leading-snug text-muted">{h.label}</span>
                 </li>
               ))}

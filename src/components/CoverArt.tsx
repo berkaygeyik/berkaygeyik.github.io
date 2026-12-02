@@ -1,9 +1,38 @@
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { Cover } from '../lib/content'
 
 /** Flat, original illustrations used as project covers until real screenshots exist. */
 export function CoverArt({ kind }: { kind: Cover }) {
+  const ref = useRef<SVGSVGElement>(null)
+  // The two drawn sketches play once when they scroll into view. Without motion (or scripts) they simply stay as drawn.
+  const [state, setState] = useState<'still' | 'armed' | 'play'>('still')
+  useEffect(() => {
+    const el = ref.current
+    if (!el || (kind !== 'cafeapp' && kind !== 'loyalty')) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    setState('armed')
+    const io = new IntersectionObserver(
+      (e) => {
+        if (e[0]?.isIntersecting) {
+          setState('play')
+          io.disconnect()
+        }
+      },
+      { threshold: 0.4 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [kind])
   return (
-    <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-hidden preserveAspectRatio="xMidYMid meet">
+    <svg
+      ref={ref}
+      viewBox="0 0 400 260"
+      className={`h-full w-full ${state === 'armed' ? 'cover-armed' : state === 'play' ? 'cover-armed cover-play' : ''}`}
+      role="img"
+      aria-hidden
+      preserveAspectRatio="xMidYMid meet"
+    >
       {kind === 'cafe' && <Cafe />}
       {kind === 'cafeapp' && <CafeApp />}
       {kind === 'loyalty' && <Loyalty />}
@@ -13,6 +42,8 @@ export function CoverArt({ kind }: { kind: Cover }) {
     </svg>
   )
 }
+
+const step = (i: number) => ({ '--i': i }) as CSSProperties
 
 function Cafe() {
   return (
@@ -59,9 +90,11 @@ function CafeApp() {
         const r = Math.floor(i / 5)
         const x = 116 + c * 40
         const y = 88 + r * 34
-        if (k === 'w') return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className="fill-hi stroke-accent" strokeWidth="2.5" strokeDasharray="4 3" />
-        return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className={k === 'a' ? 'fill-accent' : k === 'b' ? 'fill-line' : 'fill-bg'} />
+        if (k === 'w') return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className="a-item fill-hi stroke-accent" style={step(i)} strokeWidth="2.5" strokeDasharray="4 3" />
+        if (!k) return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className="fill-bg" />
+        return <rect key={i} x={x} y={y} width="34" height="26" rx="5" className={`a-item ${k === 'a' ? 'fill-accent' : 'fill-line'}`} style={step(i)} />
       })}
+      <g className="a-item" style={step(24)}>
       <rect x="244" y="156" width="136" height="70" rx="10" className="fill-line" />
       <rect x="238" y="150" width="136" height="70" rx="10" className="fill-surface stroke-line" strokeWidth="3" />
       <circle cx="254" cy="168" r="8" className="fill-accent" />
@@ -71,6 +104,7 @@ function CafeApp() {
       <path d="M246 206l8-14 8 14Z" className="fill-hi stroke-line" strokeWidth="2" strokeLinejoin="round" />
       <rect x="270" y="194" width="80" height="7" rx="3.5" className="fill-line" />
       <rect x="270" y="205" width="48" height="6" rx="3" className="fill-bg" />
+      </g>
     </>
   )
 }
@@ -87,14 +121,16 @@ function Loyalty() {
       <rect x="134" y="58" width="52" height="7" rx="3.5" className="fill-surface" />
       {[0, 1, 2, 3].map((c) =>
         [0, 1].map((r) => {
-          const on = r * 4 + c < 5
+          const idx = r * 4 + c
+          const on = idx < 6
           return (
             <circle
               key={`${c}-${r}`}
               cx={140 + c * 22}
               cy={90 + r * 24}
               r="9"
-              className={on ? 'fill-surface' : 'stroke-surface'}
+              className={on ? 'a-item fill-surface' : 'stroke-surface'}
+              style={on ? step(idx < 5 ? idx * 2 : 26) : undefined}
               fill={on ? undefined : 'none'}
               strokeWidth="2"
               strokeDasharray={on ? undefined : '3 3'}
@@ -107,6 +143,7 @@ function Loyalty() {
       <rect x="124" y="162" width="70" height="8" rx="4" className="fill-bg" />
       <rect x="124" y="188" width="100" height="36" rx="10" className="fill-bg" />
       <rect x="136" y="202" width="60" height="7" rx="3.5" className="fill-line" />
+      <g className="a-item" style={step(5)}>
       <rect x="262" y="64" width="104" height="124" rx="10" className="fill-line" transform="translate(5 5)" />
       <rect x="262" y="64" width="104" height="124" rx="10" className="fill-surface stroke-line" strokeWidth="3" />
       {qr.map((row, r) =>
@@ -116,6 +153,8 @@ function Loyalty() {
       )}
       <rect x="281" y="150" width="66" height="7" rx="3.5" className="fill-line" />
       <rect x="281" y="163" width="40" height="6" rx="3" className="fill-bg" />
+      </g>
+      <rect x="279" y="76" width="63" height="3" rx="1.5" className="a-scan fill-accent" />
       <path d="M260 118C250 118 246 108 238 100" fill="none" className="stroke-accent" strokeWidth="3" strokeLinecap="round" strokeDasharray="5 5" />
     </>
   )

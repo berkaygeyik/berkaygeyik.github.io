@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 /*
-  Design language: "warm desktop".
-  The page borrows the look of the computer in the room: thick espresso outlines, hard offset shadows, sand-coloured window title bars,
-  an amber primary button and a cream (day) or dark espresso (night) desktop.
+  Design language: "teal desktop".
+  The page borrows the look of the computer in the room: thick deep-teal outlines, hard offset shadows, one calm tone for window title bars,
+  an amber primary button and a pale teal-grey (day) or deep teal (night) desktop.
   Headings, labels and buttons use the normal grotesk; the pixel font stays inside the room, the computer and the terminal.
   Everything is static CSS: no blur, no gradients, no animation, so it stays cheap to paint.
 */
@@ -12,58 +12,58 @@
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f8f2e8;
-  --band: #efe3d0;
-  --surface: #fffaf2;
-  --surface-2: #f3e8d8;
-  --fg: #2b1d14;
-  --muted: #6a5646;
-  --hair: rgb(43 29 20 / 0.18);
-  --hair-strong: rgb(43 29 20 / 0.38);
-  --rule: #2b1d14;
-  --accent: #a8431f;
-  --accent-2: #8a5a2b;
-  --accent-3: #a8431f;
-  --accent-4: #4f7a4a;
+  --bg: #f1f6f5;
+  --band: #dfeceb;
+  --surface: #fbfefd;
+  --surface-2: #e6f1f0;
+  --fg: #0f2a2e;
+  --muted: #4a6468;
+  --hair: rgb(15 42 46 / 0.18);
+  --hair-strong: rgb(15 42 46 / 0.38);
+  --rule: #0f2a2e;
+  --accent: #0e7c86;
+  --accent-2: #1a6f9c;
+  --accent-3: #0e7c86;
+  --accent-4: #3f7d4e;
   --accent-5: #9a6a14;
   --on-accent: #ffffff;
-  --hi: #e9b44c;
-  --ink: #2b1d14;
-  --card-shadow: 4px 4px 0 #2b1d14;
-  --line: #2b1d14;
-  --shadow-c: #2b1d14;
-  --bar-fg: #2b1d14;
-  --chip-bg: #2b1d14;
-  --chip-fg: #fbf3e4;
+  --hi: #f2b84b;
+  --ink: #0f2a2e;
+  --card-shadow: 4px 4px 0 #0f2a2e;
+  --line: #0f2a2e;
+  --shadow-c: #0f2a2e;
+  --bar-fg: #0f2a2e;
+  --chip-bg: #0f2a2e;
+  --chip-fg: #eaf6f4;
   --screen: #a9c8ff;
   --os-bg: #8fd3c3;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #17110c;
-  --band: #21170f;
-  --surface: #2a1f16;
-  --surface-2: #35271b;
-  --fg: #f3eadc;
-  --muted: #bba993;
-  --hair: rgb(243 234 220 / 0.16);
-  --hair-strong: rgb(243 234 220 / 0.32);
-  --rule: #d9c3a3;
-  --accent: #e58f64;
-  --accent-2: #d9a45f;
-  --accent-3: #e58f64;
-  --accent-4: #9fcf8f;
-  --accent-5: #e9b44c;
-  --on-accent: #1f1610;
-  --hi: #e9b44c;
-  --ink: #1f1610;
-  --card-shadow: 4px 4px 0 #0c0805;
-  --line: #cdb08a;
-  --shadow-c: #0c0805;
-  --bar-fg: #f3eadc;
-  --chip-bg: #f3eadc;
-  --chip-fg: #2a1d14;
+  --bg: #0a1a1c;
+  --band: #102426;
+  --surface: #16302f;
+  --surface-2: #1d3c3b;
+  --fg: #e6f4f2;
+  --muted: #9bb8b6;
+  --hair: rgb(230 244 242 / 0.16);
+  --hair-strong: rgb(230 244 242 / 0.32);
+  --rule: #86b5b3;
+  --accent: #5fd0d6;
+  --accent-2: #7fb6e8;
+  --accent-3: #5fd0d6;
+  --accent-4: #8fd9a8;
+  --accent-5: #f2b84b;
+  --on-accent: #0a1a1c;
+  --hi: #f2b84b;
+  --ink: #0a1a1c;
+  --card-shadow: 4px 4px 0 #040c0d;
+  --line: #86b5b3;
+  --shadow-c: #040c0d;
+  --bar-fg: #e6f4f2;
+  --chip-bg: #e6f4f2;
+  --chip-fg: #0f2a2e;
   --screen: #27325c;
   --os-bg: #4aa391;
 }
@@ -95,25 +95,25 @@
 
 /* Night theme: on a band the windows would be almost the band's own colour, so they sit a step darker there */
 :root[data-theme='dark'] .band {
-  --surface: #1a120c;
-  --surface-2: #281c13;
+  --surface: #0d1f21;
+  --surface-2: #173130;
 }
 
-/* Title bars of the page's windows: one warm sand, so no card has a colour of its own */
+/* Title bars of the page's windows: one calm tone, so no card has a colour of its own */
 :root {
-  --tone-purple: #e8cfa6;
-  --tone-blue: #e8cfa6;
-  --tone-pink: #e8cfa6;
-  --tone-lilac: #e8cfa6;
-  --tone-yellow: #e8cfa6;
+  --tone-purple: #cfe5e3;
+  --tone-blue: #cfe5e3;
+  --tone-pink: #cfe5e3;
+  --tone-lilac: #cfe5e3;
+  --tone-yellow: #cfe5e3;
   --tone-tea: #8e2a1c;
 }
 :root[data-theme='dark'] {
-  --tone-purple: #5c4430;
-  --tone-blue: #5c4430;
-  --tone-pink: #5c4430;
-  --tone-lilac: #5c4430;
-  --tone-yellow: #5c4430;
+  --tone-purple: #1f4a4d;
+  --tone-blue: #1f4a4d;
+  --tone-pink: #1f4a4d;
+  --tone-lilac: #1f4a4d;
+  --tone-yellow: #1f4a4d;
   --tone-tea: #a8402c;
 }
 
@@ -124,21 +124,21 @@
   --pastel-coral: #ff9a85;
   --pastel-pink: #ff9bb5;
   --pastel-sky: #9db8ff;
-  --tone-mint: #5f8f55;
+  --tone-mint: #3f8f6a;
 }
 :root[data-theme='dark'] {
   --pastel-yellow: #ffd36b;
-  --tone-mint: #8fbf7f;
+  --tone-mint: #7fd1a0;
 }
 
 /* The terminal keeps its own palette in both themes */
 :root {
-  --term-bg: #1d1510;
-  --term-fg: #efe3d0;
-  --term-g: #9fd08a;
-  --term-y: #f0c46a;
+  --term-bg: #0c1b1e;
+  --term-fg: #dcefed;
+  --term-g: #8fd9a8;
+  --term-y: #f2b84b;
   --term-r: #ff8a75;
-  --term-dim: #a8957d;
+  --term-dim: #86a3a1;
 }
 
 @theme inline {
@@ -344,6 +344,75 @@ h4 {
   box-shadow: 6px 6px 0 var(--shadow-c);
 }
 
+/* link arrows nudge, chevrons turn */
+.arrow,
+.chev {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+.btn:hover .arrow {
+  transform: translate(2px, -2px);
+}
+.chev[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+/* details open smoothly: the row grows from 0 to its content (hidden content is also out of reach for keyboard and screen readers) */
+.disclose {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.32s ease, visibility 0s linear 0.32s;
+}
+.disclose[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.32s ease, visibility 0s;
+}
+.disclose > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* drawn sketches that play once (see CoverArt): pieces pop in one after another */
+.a-item {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cover-armed .a-item,
+.cover-armed .a-scan {
+  opacity: 0;
+}
+.cover-play .a-item {
+  animation: a-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) calc(var(--i, 0) * 45ms) both;
+}
+.cover-play .a-scan {
+  animation: a-scan 0.9s ease-in-out 0.9s both;
+}
+@keyframes a-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes a-scan {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(58px);
+  }
+}
+
 /* highlighted word: a marker stripe in the page's yellow */
 .mark {
   padding: 0 0.18em;
@@ -488,7 +557,7 @@ kbd {
 }
 .term-chip:hover {
   background: var(--term-g);
-  color: #1d1510;
+  color: #0c1b1e;
   border-color: var(--term-g);
 }
 
@@ -557,11 +626,19 @@ kbd {
 
 /* Respect reduced motion for the few transitions that exist */
 @media (prefers-reduced-motion: reduce) {
-  .btn {
+  .btn,
+  .arrow,
+  .chev {
+    transition: none;
+  }
+  .disclose,
+  .disclose[data-open='true'] {
     transition: none;
   }
   .win,
-  .nudge {
+  .nudge,
+  .cover-play .a-item,
+  .cover-play .a-scan {
     animation: none;
   }
   html {
