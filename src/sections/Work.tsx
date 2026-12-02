@@ -20,7 +20,7 @@ const GOAL_ICONS: ReactNode[] = [
 const TONES: Record<string, string> = {
   cafe: 'var(--tone-pink)',
   cafeapp: 'var(--tone-yellow)',
-  loyalty: 'var(--tone-mint)',
+  loyalty: 'var(--tone-yellow)',
   thesis: 'var(--tone-purple)',
   graphics: 'var(--tone-blue)',
   carotid: 'var(--tone-lilac)',
@@ -272,8 +272,15 @@ function Compact({ p, n, as }: { p: Project | SmallProject; n: string; as?: 'li'
   const shots = p.shots?.slice(0, 1)
   return (
     <WinCard as={as} file={p.file} n={n} tone={tone} className="h-full" bodyClassName="p-5 sm:p-6">
-      <Shots kind={p.id} shots={shots} ratio={carotid ? 'aspect-video' : undefined} />
-      {p.sketch && !p.shots?.length && <SketchNote />}
+      {/* every small card has the same cover shape, so the titles of two cards side by side line up */}
+      <div className="relative">
+        <Shots kind={p.id} shots={shots} ratio="aspect-video" />
+        {p.sketch && !p.shots?.length && (
+          <p className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] rounded-lg border border-hairstrong bg-surface px-2.5 py-1 text-xs font-semibold leading-snug text-fg">
+            Drawn sketch of the idea, not the real design
+          </p>
+        )}
+      </div>
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="label">{p.kind}</p>
         {p.status && <Status>{p.status}</Status>}
