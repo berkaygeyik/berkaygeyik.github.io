@@ -68,7 +68,7 @@ export function BeyondIcon({ name, tone, tilt = 0 }: { name: IconName; tone: Ico
   return (
     <span
       aria-hidden
-      className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border-2 border-line bg-surface shadow-[2px_2px_0_var(--shadow-c)]"
+      className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border-2 border-line bg-surface shadow-soft"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       <svg viewBox="0 0 32 32" className="h-9 w-9" stroke="var(--line)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

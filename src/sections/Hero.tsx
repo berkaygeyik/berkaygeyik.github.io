@@ -1,7 +1,5 @@
 import { Room } from '../components/Room'
-import { WinCard } from '../components/WinCard'
 import { useDesk } from '../lib/desk'
-import { FACTS } from '../lib/content'
 import { SITE } from '../lib/config'
 
 export function Hero() {
@@ -19,20 +17,20 @@ export function Hero() {
       }
     >
       <div className={plain ? '' : 'lg:self-end'}>
-        <p className="eyebrow !pl-3">
+        <p className="eyebrow hero-in !pl-3">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: 'var(--tone-mint)' }} />
           Open to work · Frontend · Fullstack
         </p>
         <h1
-          className={`mt-6 ${
+          className={`hero-in hero-1 mt-6 ${
             plain
               ? 'text-[clamp(2.4rem,5vw,3.8rem)]'
               : 'text-[clamp(2.1rem,3.4vw,3.3rem)] sm:text-[clamp(2.4rem,5vw,3.5rem)] lg:text-[clamp(2.1rem,3.4vw,3.3rem)]'
           }`}
         >
-          <span className="block">Hi, I’m Berkay.</span>I build <span className="mark">web apps</span>, front to back.
+          <span className="block">Hi, I’m Berkay.</span>I build <span className="mark mark-draw">web apps</span>, front to back.
         </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">
+        <p className="hero-in hero-2 mt-6 max-w-xl text-lg text-muted">
           Frontend and fullstack developer with an M.Sc. from TUM and over two years of hands-on experience from jobs, internships and team and solo projects. My thesis put small language
           models to work inside a web testing tool, and I’m interested in LLMs and how they fit into web products. I live in Munich; other cities and remote work are fine too.
         </p>
@@ -45,7 +43,7 @@ export function Hero() {
       )}
 
       <div className={plain ? '' : 'lg:self-start lg:pt-6'}>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+        <div className="hero-in hero-3 flex flex-wrap items-center gap-3 sm:gap-4">
           <a href="#work" className="btn btn-primary">
             See my work
           </a>
@@ -59,18 +57,7 @@ export function Hero() {
           )}
         </div>
 
-        <WinCard file="whoami.txt" tone="var(--tone-purple)" className="mt-8 max-w-xl" bodyClassName="px-5 py-2">
-          <dl className="text-sm">
-          {FACTS.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[6rem_1fr] gap-x-4 border-b border-hair py-3 last:border-0">
-              <dt className="label pt-0.5">{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-        </WinCard>
-
-        <p className="mt-5 max-w-md text-sm text-muted">
+        <p className="hero-in hero-4 mt-6 max-w-md text-sm text-muted">
           {plain ? (
             <>
               The room is hidden.{' '}

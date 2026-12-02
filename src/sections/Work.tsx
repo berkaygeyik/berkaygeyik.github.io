@@ -411,7 +411,7 @@ function Lead({ p, n }: { p: Project; n: string }) {
 export function Work() {
   return (
     <Section id="work" index="01" label="Work" band tone="var(--tone-pink)">
-      <h2 className="text-4xl sm:text-6xl">Things I’ve built</h2>
+      <h2 className="rv rv-head text-4xl sm:text-6xl">Things I’ve built</h2>
       <p className="mt-5 max-w-2xl text-lg text-muted">
         What I am building now, what is already live, and my master’s thesis on language models.
       </p>
@@ -431,7 +431,7 @@ export function Work() {
       </div>
 
       <div className="mt-20 flex items-center gap-4">
-        <h3 className="rounded-xl border-2 border-line bg-hi px-4 py-1.5 text-2xl text-ink shadow-[3px_3px_0_var(--shadow-c)]">Also</h3>
+        <h3 className="rounded-xl border-2 border-line bg-hi px-4 py-1.5 text-2xl text-ink shadow-soft">Also</h3>
         <span aria-hidden className="h-[3px] flex-1 rounded-full bg-line" />
         <span className="label hidden sm:block">Side projects and earlier work</span>
       </div>

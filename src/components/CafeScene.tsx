@@ -159,7 +159,7 @@ export function CafeScene() {
             onClick={brew}
             disabled={pouring}
             style={{ left: pins.cup.x, top: pins.cup.y }}
-            className={`absolute -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-line bg-hi px-3 py-0.5 font-pixel text-[0.95rem] leading-tight text-ink shadow-[2px_2px_0_var(--shadow-c)] enabled:hover:-translate-y-px disabled:opacity-70 max-sm:text-[0.85rem] ${used ? '' : 'nudge'}`}
+            className={`absolute -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-line bg-hi px-3 py-0.5 font-pixel text-[0.95rem] leading-tight text-ink shadow-soft enabled:hover:-translate-y-px disabled:opacity-70 max-sm:text-[0.85rem] ${used ? '' : 'nudge'}`}
           >
             {pouring ? 'Pouring…' : used ? 'Another one?' : 'Make a latte'}
           </button>
@@ -167,7 +167,7 @@ export function CafeScene() {
             href="#contact"
             aria-label="Book a coffee chat (goes to the contact section)"
             style={{ left: pins.jar.x, top: pins.jar.y }}
-            className="absolute -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-line cafe-chip px-3 py-0.5 font-pixel text-[0.95rem] leading-tight shadow-[2px_2px_0_var(--shadow-c)] hover:-translate-y-px max-sm:text-[0.85rem]"
+            className="absolute -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-line cafe-chip px-3 py-0.5 font-pixel text-[0.95rem] leading-tight shadow-soft hover:-translate-y-px max-sm:text-[0.85rem]"
           >
             Coffee chat?
           </a>
@@ -175,7 +175,7 @@ export function CafeScene() {
             <p
               aria-hidden
               style={{ left: Math.min(Math.max(pins.head.x, 104), pins.w - 104), top: pins.head.y }}
-              className="pointer-events-none absolute w-max max-w-[13rem] -translate-x-1/2 -translate-y-full rounded-xl border-2 border-line cafe-chip px-3 py-1.5 text-center font-pixel text-[0.95rem] leading-snug shadow-[2px_2px_0_var(--shadow-c)] max-sm:max-w-[10.5rem] max-sm:text-[0.85rem]"
+              className="pointer-events-none absolute w-max max-w-[13rem] -translate-x-1/2 -translate-y-full rounded-xl border-2 border-line cafe-chip px-3 py-1.5 text-center font-pixel text-[0.95rem] leading-snug shadow-soft max-sm:max-w-[10.5rem] max-sm:text-[0.85rem]"
             >
               {bubble}
             </p>
@@ -188,7 +188,7 @@ export function CafeScene() {
       </p>
       {caption && !pouring && load === 'ready' && (
         <p aria-hidden className="absolute inset-x-0 bottom-3 px-4 text-center font-pixel text-lg">
-          <span className="rounded-lg border-2 border-line cafe-chip px-3 py-1 shadow-[2px_2px_0_var(--shadow-c)]">{caption}</span>
+          <span className="rounded-lg border-2 border-line cafe-chip px-3 py-1 shadow-soft">{caption}</span>
         </p>
       )}
     </div>

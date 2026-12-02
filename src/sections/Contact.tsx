@@ -69,21 +69,13 @@ export function Contact() {
   ]
 
   return (
-    <section id="contact" className="sec-top band relative">
-      <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-20 sm:px-8 lg:pb-28 lg:pt-32">
-        <p
-          className="eyebrow absolute left-5 top-0 -translate-y-[calc(50%+1.5px)] sm:left-8"
-          aria-hidden
-          style={{ '--tone': 'var(--tone-yellow)' } as CSSProperties}
-        >
-          <b>06</b>Contact
-        </p>
-
+    <section id="contact" className="relative">
+      <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-20 sm:px-8 lg:pb-28 lg:pt-28">
         <WinCard as="div" file="hello.txt" tone="var(--tone-pink)" bodyClassName="p-6 sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
             <div>
               <h2 className="text-5xl sm:text-7xl">
-                Say <span className="mark">hello</span>.
+                Say <span className="mark mark-draw">hello</span>.
               </h2>
               <p className="mt-5 max-w-xl text-lg text-muted">
                 Email is the best way to reach me, whether it’s a job, a project or just a question.
@@ -105,7 +97,7 @@ export function Contact() {
             </div>
 
             {/* a small "new message" window: pick what it is about and the email opens with that subject */}
-            <div className="card overflow-hidden" style={{ boxShadow: '4px 4px 0 var(--line)' }}>
+            <div className="card overflow-hidden">
               <div className="titlebar" style={{ '--tone': 'var(--tone-yellow)' } as CSSProperties}>
                 <span>new-message.eml</span>
                 <span aria-hidden className="grid h-5 w-5 place-items-center rounded border-2 border-[var(--bar-fg)] bg-[var(--surface)] text-[0.65rem] leading-none">

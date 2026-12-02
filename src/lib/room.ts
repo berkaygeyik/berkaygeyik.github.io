@@ -443,6 +443,14 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
   box('kettle', 0.08, 0.28, 0.08, KX - 0.24, 0.92, KZ, tea, C).rotation.z = 0.8
   box('arcadeDark', 0.05, 0.3, 0.07, KX + 0.24, 0.88, KZ, tea, C).rotation.z = -0.22
   box('arcadeDark', 0.05, 0.16, 0.06, KX + 0.17, 1.14, KZ, tea, C).rotation.z = -0.2
+  // a few puffs of steam over the teapot (moved by the idle animation below)
+  const puffs = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false }))
+    m.scale.set(0.08, 0.08, 0.08)
+    m.visible = false
+    tea.add(m)
+    return m
+  })
 
   /* ---------- right wall: neon sign (hotspot: résumé) ---------- */
   box('neonBack', 3.7, 0.95, 0.08, 0.9, 4.45, -3.94, scene, 'neon')
@@ -540,7 +548,8 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
   box('catBody', 0.1, 0.14, 0.08, 0.58, 0.77, -0.13, cat, 'cat')
   box('catDark', 0.03, 0.06, 0.06, 0.745, 0.54, 0.1, cat, 'cat')
   box('catDark', 0.03, 0.06, 0.06, 0.745, 0.54, -0.1, cat, 'cat')
-  box('catBody', 0.6, 0.09, 0.09, -0.62, 0.6, 0, cat, 'cat').rotation.z = 0.6
+  const tail = box('catBody', 0.6, 0.09, 0.09, -0.62, 0.6, 0, cat, 'cat')
+  tail.rotation.z = 0.6
   for (const x of [-0.3, 0.3]) for (const z of [-0.14, 0.14]) box('catBody', 0.12, 0.2, 0.12, x, 0.1, z, cat, 'cat')
 
   /* ---------- textures ---------- */
@@ -896,12 +905,23 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
 
   /* ---------- render loop (only while something moves) ---------- */
 
+  // idle motion (the cat breathes, the teapot steams, the robot bobs) only runs while the room is on screen and not zoomed in,
+  // and draws at about 24 frames per second
+  const idle = new Set<(now: number) => void>()
+  let lastIdle = 0
+  const idleOn = () => idle.size > 0 && !zoomedIn && !zooming
   function frame(now: number) {
     raf = 0
     if (disposed) return
+    if (!tasks.size && idleOn() && now - lastIdle < 40) {
+      if (visible) raf = requestAnimationFrame(frame)
+      return
+    }
+    lastIdle = now
     for (const t of [...tasks]) if (!t(now)) tasks.delete(t)
+    if (idleOn()) for (const i of idle) i(now)
     renderer.render(scene, camera)
-    if (tasks.size && visible) raf = requestAnimationFrame(frame)
+    if ((tasks.size || idleOn()) && visible) raf = requestAnimationFrame(frame)
   }
   function request() {
     if (raf || disposed || !visible) return
@@ -927,6 +947,54 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
   let zoomedIn = false
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  /* ---------- intro: the furniture pops up from the floor, low things first ---------- */
+  const startIdle = () => {
+    const catY = cat.scale.y
+    const robotY = robot.position.y
+    idle.add((now) => {
+      const t = now / 1000
+      cat.scale.y = catY * (1 + Math.sin(t * 1.6) * 0.014)
+      tail.rotation.z = 0.6 + Math.sin(t * 2.1) * 0.24
+      robot.position.y = robotY + Math.max(0, Math.sin(t * 1.3)) * 0.015
+      puffs.forEach((p, i) => {
+        const u = (t * 0.32 + i / puffs.length) % 1
+        p.visible = true
+        p.position.set(KX + Math.sin(u * 6 + i * 2) * 0.05, 1.42 + u * 0.55, KZ + Math.cos(u * 5 + i) * 0.04)
+        const s = 0.07 + u * 0.1
+        p.scale.set(s, s, s)
+        ;(p.material as THREE.MeshBasicMaterial).opacity = Math.sin(u * Math.PI) * 0.5
+      })
+    })
+    request()
+  }
+  const SHELL = new Set(['floor', 'wallL', 'wallR', 'rug'])
+  const items = scene.children
+    .filter((o) => !(o as THREE.Light).isLight && !((o as THREE.Mesh).isMesh && SHELL.has((o as THREE.Mesh).material instanceof THREE.Material ? ((o as THREE.Mesh).material as THREE.Material).userData.role : '')))
+    .sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x)
+  if (!reduce() && visible && items.length) {
+    const bases = items.map((o) => o.scale.clone())
+    items.forEach((o) => o.scale.setScalar(0.0001))
+    const back = (p: number) => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2)
+    const gap = Math.min(12, 800 / items.length)
+    let t0 = 0
+    addTask((now) => {
+      if (!t0) t0 = now
+      let all = true
+      items.forEach((o, i) => {
+        const p = Math.min(1, Math.max(0, (now - t0 - 150 - i * gap) / 480))
+        if (p < 1) all = false
+        o.scale.copy(bases[i]).multiplyScalar(Math.max(back(p), 0.0001))
+      })
+      if (all) {
+        startIdle()
+        return false
+      }
+      return true
+    })
+  } else if (!reduce()) {
+    startIdle()
+  }
 
   const zoom: Room['zoom'] = (dir, onProgress) =>
     new Promise((resolve) => {
@@ -1057,6 +1125,7 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
       canvas.removeEventListener('pointerleave', onLeave)
       canvas.removeEventListener('click', onClick)
       for (const m of mats.values()) m.dispose()
+      for (const p of puffs) (p.material as THREE.Material).dispose()
       for (const o of [boxGeo, cylGeo, coneGeo, planeGeo, bulb.geometry]) o.dispose()
       for (const t of [screenTex, winTex, neonTex, arcadeScreenTex, arcadeMarqueeTex, tabTex, photoMat.map]) t?.dispose()
       screenMat.dispose()

@@ -2,20 +2,20 @@
 
 /*
   Design language: "charcoal desktop".
-  The page borrows the look of the computer in the room: thick charcoal outlines, hard offset shadows, one calm tone for window title bars,
+  The page borrows the look of the computer in the room: charcoal outlines, soft shadows, one calm tone for window title bars,
   an orange accent with an amber primary button, on a warm grey (day) or near-black (night) desktop.
   Headings, labels and buttons use the normal grotesk; the pixel font stays inside the room, the computer and the terminal.
-  Everything is static CSS: no blur, no gradients, no animation, so it stays cheap to paint.
+  Mostly static CSS (no blur, no gradients); the few animations are transforms and opacity and switch off for reduced motion.
 */
 
 /* Page palette: light = lilac desktop, dark = deep navy. Pastels (see below) colour the window title bars. */
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f6f5f3;
-  --band: #eae8e4;
+  --bg: #fbf8f3;
+  --band: #fbe7d0;
   --surface: #ffffff;
-  --surface-2: #f0eeea;
+  --surface-2: #f6eee3;
   --fg: #1a1a1a;
   --muted: #5a5853;
   --hair: rgb(26 26 26 / 0.18);
@@ -29,7 +29,10 @@
   --on-accent: #ffffff;
   --hi: #ffa94d;
   --ink: #1a1a1a;
-  --card-shadow: 4px 4px 0 #1a1a1a;
+  --card-shadow: 0 1px 2px rgb(26 26 26 / 0.1), 0 12px 28px -12px rgb(26 26 26 / 0.3);
+  --sh-1: 0 1px 2px rgb(26 26 26 / 0.16);
+  --sh-2: 0 8px 18px -6px rgb(26 26 26 / 0.32);
+  --sh-3: 0 16px 32px -12px rgb(26 26 26 / 0.38);
   --line: #1a1a1a;
   --shadow-c: #1a1a1a;
   --bar-fg: #1a1a1a;
@@ -58,7 +61,10 @@
   --on-accent: #121110;
   --hi: #ffa94d;
   --ink: #121110;
-  --card-shadow: 4px 4px 0 #000000;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 28px -12px rgb(0 0 0 / 0.75);
+  --sh-1: 0 1px 2px rgb(0 0 0 / 0.6);
+  --sh-2: 0 8px 18px -6px rgb(0 0 0 / 0.8);
+  --sh-3: 0 16px 32px -12px rgb(0 0 0 / 0.85);
   --line: #c9c4bb;
   --shadow-c: #000000;
   --bar-fg: #f3f1ed;
@@ -101,11 +107,11 @@
 
 /* Title bars of the page's windows: one calm tone, so no card has a colour of its own */
 :root {
-  --tone-purple: #e6e2db;
-  --tone-blue: #e6e2db;
-  --tone-pink: #e6e2db;
-  --tone-lilac: #e6e2db;
-  --tone-yellow: #e6e2db;
+  --tone-purple: #f9d4a8;
+  --tone-blue: #f9d4a8;
+  --tone-pink: #f9d4a8;
+  --tone-lilac: #f9d4a8;
+  --tone-yellow: #f9d4a8;
   --tone-tea: #8e2a1c;
 }
 :root[data-theme='dark'] {
@@ -225,24 +231,24 @@ h4 {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.65rem 1.15rem;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 0.85rem;
   background: var(--surface);
   color: var(--fg);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
-  box-shadow: 2px 2px 0 var(--shadow-c);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: var(--sh-1);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
   cursor: pointer;
   text-decoration: none;
 }
 .btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow-c);
+  transform: translateY(-2px);
+  box-shadow: var(--sh-2);
 }
 .btn:active {
-  transform: translate(3px, 3px);
+  transform: translateY(1px) scale(0.97);
   box-shadow: none;
 }
 .btn-primary {
@@ -309,10 +315,10 @@ h4 {
   line-height: 1.4;
 }
 
-/* The card is a window: thick outline, hard shadow, and a pastel title bar (see WinCard). */
+/* The card is a window: thin outline, soft shadow, and a calm title bar (see WinCard). */
 .card {
   background: var(--surface);
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 1.1rem;
   box-shadow: var(--card-shadow);
 }
@@ -322,7 +328,7 @@ h4 {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.5rem 0.9rem;
-  border-bottom: 2px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
   background: var(--tone, var(--tone-purple));
   color: var(--bar-fg);
   font-family: var(--font-mono);
@@ -337,11 +343,15 @@ h4 {
   background: var(--surface-2);
 }
 .lift {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .lift:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-c);
+  transform: translateY(-3px);
+  box-shadow: var(--sh-3);
+}
+/* small chips on the room and the café scene */
+.shadow-soft {
+  box-shadow: var(--sh-1);
 }
 
 /* link arrows nudge, chevrons turn */
@@ -428,12 +438,13 @@ h4 {
 }
 
 
-/* alternate full-width bands separate the sections: a thick outline on top and a slightly different desktop colour */
+/* alternate full-width bands separate the sections: plain desktop colour, then a warmer band, and so on */
 .band {
   background-color: var(--band);
 }
 .sec-top {
-  border-top: 3px solid var(--line);
+  /* the bands alternate, so no line is needed between sections */
+  border-top: 0;
 }
 
 kbd {
@@ -562,7 +573,7 @@ kbd {
 }
 
 
-/* Scroll reveal (see src/lib/reveal.ts): windows pop open in turn, the section chip clicks into place.
+/* Scroll reveal (see src/lib/reveal.ts): windows pop open in turn, headings rise, tags and list items follow one by one.
    Everything stays visible when scripts or motion are off, because `rv-ready` is only set when the effect runs. */
 .rv-ready .rv:not([data-in]) {
   opacity: 0;
@@ -575,9 +586,6 @@ kbd {
 }
 .rv-ready .card.rv[data-in] > :not(.titlebar) {
   animation: rv-fade 0.35s ease-out calc(var(--d, 0ms) + 0.18s) backwards;
-}
-.rv-ready .rv-chip[data-in] {
-  animation: rv-tab 0.38s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0ms) backwards;
 }
 @keyframes rv-pop {
   from {
@@ -598,12 +606,89 @@ kbd {
     opacity: 0;
   }
 }
-@keyframes rv-tab {
+
+/* section headings rise into place */
+.rv-ready .rv.rv-head[data-in] {
+  animation: rv-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) backwards;
+}
+/* tags and list items inside a window appear one after the other once the window is open */
+.rv-ready .card.rv[data-in] :is(.tag, li) {
+  animation: rv-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0ms) + 0.3s + var(--k, 0) * 45ms) backwards;
+}
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(2) { --k: 1; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(3) { --k: 2; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(4) { --k: 3; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(5) { --k: 4; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(6) { --k: 5; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(7) { --k: 6; }
+.rv-ready .card.rv[data-in] :is(.tag, li):nth-child(n + 8) { --k: 7; }
+@keyframes rv-rise {
   from {
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translateY(14px);
   }
 }
+
+/* first screen: the intro lines rise in turn, the marker stripe is drawn, the room's labels fade in after the objects have popped up */
+.hero-in {
+  animation: rv-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--h, 0) * 90ms) backwards;
+}
+.hero-1 { --h: 1; }
+.hero-2 { --h: 2; }
+.hero-3 { --h: 3; }
+.hero-4 { --h: 4; }
+.mark-draw {
+  background: linear-gradient(var(--hi), var(--hi)) no-repeat left center / 100% 100%;
+  animation: mark-draw 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.55s backwards;
+}
+.rv-ready .rv:not([data-in]) .mark-draw {
+  animation: none;
+  background-size: 0% 100%;
+}
+.rv-ready .rv[data-in] .mark-draw {
+  animation-delay: calc(var(--d, 0ms) + 0.5s);
+}
+@keyframes mark-draw {
+  from {
+    background-size: 0% 100%;
+  }
+}
+.pin-in {
+  animation: pin-in 0.45s ease-out 1.2s backwards;
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* the colour change between day and night fades (class set for a moment by theme.ts) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+/* navigation: one marker slides to the section you are in */
+.nav-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 0.5rem;
+  background: var(--hi);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-pill[data-on='true'] {
+  opacity: 1;
+}
+.nav-pill[data-anim='true'] {
+  transition: left 0.32s cubic-bezier(0.3, 1.15, 0.4, 1), width 0.32s cubic-bezier(0.3, 1.15, 0.4, 1), opacity 0.2s ease;
+}
+
 /* the "make a latte" hint button bobs a little until it has been used */
 /* labels on top of the café scene: they must read on both themes, whatever the utility classes do */
 .cafe-chip {
@@ -637,9 +722,19 @@ kbd {
   }
   .win,
   .nudge,
+  .hero-in,
+  .mark-draw,
+  .pin-in,
   .cover-play .a-item,
   .cover-play .a-scan {
     animation: none;
+  }
+  html.theme-fade,
+  html.theme-fade *,
+  html.theme-fade *::before,
+  html.theme-fade *::after,
+  .nav-pill[data-anim='true'] {
+    transition: none !important;
   }
   html {
     scroll-behavior: auto;

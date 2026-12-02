@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Theme = 'dark' | 'light'
 const KEY = 'bg-theme'
-const THEME_COLOR: Record<Theme, string> = { light: '#f6efe0', dark: '#14172e' }
+let fadeTimer = 0
+const THEME_COLOR: Record<Theme, string> = { light: '#fbf8f3', dark: '#121110' }
 
 function current(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
@@ -43,6 +44,13 @@ export function useTheme() {
 
   const toggle = useCallback(() => {
     const next: Theme = current() === 'dark' ? 'light' : 'dark'
+    // fade the colours for a moment (skipped for reduced motion)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement
+      root.classList.add('theme-fade')
+      window.clearTimeout(fadeTimer)
+      fadeTimer = window.setTimeout(() => root.classList.remove('theme-fade'), 450)
+    }
     apply(next, true)
     setTheme(next)
   }, [])

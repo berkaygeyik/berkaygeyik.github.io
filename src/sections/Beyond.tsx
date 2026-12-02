@@ -7,9 +7,9 @@ const DOTS = ['var(--tone-yellow)', 'var(--tone-blue)', 'var(--tone-pink)', 'var
 
 export function Beyond() {
   return (
-    <Section id="beyond" index="04" label="Beyond" band tone="var(--tone-pink)">
+    <Section id="beyond" index="04" label="Beyond" tone="var(--tone-pink)">
       <div className="max-w-3xl">
-        <h2 className="text-4xl sm:text-6xl">Beyond the code</h2>
+        <h2 className="rv rv-head text-4xl sm:text-6xl">Beyond the code</h2>
         <p className="mt-4 text-lg text-muted">{BEYOND.intro}</p>
       </div>
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

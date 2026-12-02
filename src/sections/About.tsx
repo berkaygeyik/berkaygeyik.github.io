@@ -16,8 +16,8 @@ const DOTS = ['var(--tone-yellow)', 'var(--tone-blue)', 'var(--tone-pink)', 'var
 
 export function About() {
   return (
-    <Section id="about" index="02" label="About" band tone="var(--tone-lilac)">
-      <h2 className="text-4xl sm:text-6xl">About me</h2>
+    <Section id="about" index="02" label="About" tone="var(--tone-lilac)">
+      <h2 className="rv rv-head text-4xl sm:text-6xl">About me</h2>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[220px_1fr]">
         <WinCard as="div" file="berkay.jpg" tone="var(--tone-blue)" className="max-w-[230px] lg:max-w-none" bodyClassName="p-3">

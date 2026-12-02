@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Theme } from '../lib/theme'
 import { SITE } from '../lib/config'
 
@@ -30,15 +30,32 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
     }
     return () => io.disconnect()
   }, [])
+  // one marker slides to the link of the current section
+  const navRef = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState({ x: 0, w: 0, on: false, anim: false })
+  useLayoutEffect(() => {
+    const box = navRef.current
+    if (!box) return
+    const place = () => {
+      const el = box.querySelector<HTMLElement>('a[aria-current="true"]')
+      if (!el || el.offsetWidth === 0) setPill((p) => (p.on ? { ...p, on: false } : p))
+      else setPill((p) => (p.x === el.offsetLeft && p.w === el.offsetWidth && p.on ? p : { x: el.offsetLeft, w: el.offsetWidth, on: true, anim: p.on }))
+    }
+    place()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(place)
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [current])
   const link = (id: string) =>
-    `rounded-lg px-2 py-1.5 text-[14px] font-semibold hover:bg-surface sm:px-3.5 sm:text-[15px] ${current === id ? 'bg-hi text-ink hover:bg-hi' : ''}`
+    `relative z-10 rounded-lg px-2 py-1.5 text-[14px] font-semibold transition-colors active:scale-95 sm:px-3.5 sm:text-[15px] ${current === id ? 'text-ink' : 'hover:bg-surface'}`
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-line bg-bg">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg">
       <nav className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-3 sm:px-8" aria-label="Primary">
         <a href="#top" className="flex items-center gap-3">
           <span
             aria-hidden
-            className="grid h-9 w-9 place-items-center rounded-lg border-2 border-line bg-hi font-display text-base font-extrabold leading-none text-ink shadow-[2px_2px_0_var(--shadow-c)]"
+            className="grid h-9 w-9 place-items-center rounded-lg border-2 border-line bg-hi font-display text-base font-extrabold leading-none text-ink shadow-soft"
           >
             BG
           </span>
@@ -46,6 +63,8 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
         </a>
 
         <div className="flex items-center gap-0 sm:gap-2">
+          <div ref={navRef} className="relative flex items-center gap-0 sm:gap-2">
+            <span aria-hidden className="nav-pill" data-on={pill.on} data-anim={pill.anim} style={{ left: pill.x, width: pill.w }} />
           <a href="#work" className={link('work')} aria-current={current === 'work' ? 'true' : undefined}>
             Work
           </a>
@@ -64,6 +83,7 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
           <a href="#contact" className={link('contact')} aria-current={current === 'contact' ? 'true' : undefined}>
             Contact
           </a>
+          </div>
           <a href={SITE.cvEn} download className="btn btn-primary ml-1 !px-4 !py-2 !text-[15px] !shadow-none max-md:!hidden">
             Résumé
           </a>

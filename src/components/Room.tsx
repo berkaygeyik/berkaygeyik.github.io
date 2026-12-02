@@ -177,7 +177,7 @@ export function Room() {
               onClick={() => act(p.id)}
               aria-label={TIPS[p.id].toLowerCase().includes((PIN_LABEL[p.id] ?? '').toLowerCase()) ? TIPS[p.id] : `${PIN_LABEL[p.id]}: ${TIPS[p.id]}`}
               style={{ left: p.x, top: p.y }}
-              className={`absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full border-2 border-line bg-hi px-2.5 py-0.5 font-pixel text-[0.95rem] leading-tight text-ink shadow-[2px_2px_0_var(--shadow-c)] hover:-translate-y-[calc(100%+1px)] max-sm:px-2 max-sm:text-[0.85rem] motion-reduce:transition-none ${['keyboard', 'envelope', 'arcade', 'neon', 'diploma', 'tea', 'carotid'].includes(p.id) ? 'max-sm:hidden' : ''}`}
+              className={`pin-in absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full border-2 border-line bg-hi px-2.5 py-0.5 font-pixel text-[0.95rem] leading-tight text-ink shadow-soft hover:-translate-y-[calc(100%+1px)] max-sm:px-2 max-sm:text-[0.85rem] motion-reduce:transition-none ${['keyboard', 'envelope', 'arcade', 'neon', 'diploma', 'tea', 'carotid'].includes(p.id) ? 'max-sm:hidden' : ''}`}
             >
               {PIN_LABEL[p.id]}
             </button>
@@ -187,7 +187,7 @@ export function Room() {
         <div
           role="status"
           style={{ left: speaker.x, top: speaker.y }}
-          className="retro pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-xl border-2 border-line bg-surface px-3 py-1 font-pixel text-base text-fg shadow-[2px_2px_0_var(--shadow-c)]"
+          className="retro pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-xl border-2 border-line bg-surface px-3 py-1 font-pixel text-base text-fg shadow-soft"
         >
           {bubble.text}
         </div>
@@ -196,7 +196,7 @@ export function Room() {
       {showPins && tip && (
         <div
           style={{ left: tip.x + 14, top: tip.y + 16 }}
-          className="retro pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border-2 border-line bg-surface px-2.5 py-1 text-sm font-semibold text-fg shadow-[2px_2px_0_var(--shadow-c)]"
+          className="retro pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border-2 border-line bg-surface px-2.5 py-1 text-sm font-semibold text-fg shadow-soft"
         >
           {tip.label}
         </div>
