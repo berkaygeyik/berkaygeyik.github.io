@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 /*
-  Design language: "retro desktop".
-  The page borrows the look of the computer in the room: thick navy outlines, hard offset shadows, pastel window title bars,
-  a yellow primary button and a lilac (day) or deep navy (night) desktop with a faint dot grid.
+  Design language: "warm desktop".
+  The page borrows the look of the computer in the room: thick espresso outlines, hard offset shadows, sand-coloured window title bars,
+  an amber primary button and a cream (day) or dark espresso (night) desktop.
   Headings, labels and buttons use the normal grotesk; the pixel font stays inside the room, the computer and the terminal.
   Everything is static CSS: no blur, no gradients, no animation, so it stays cheap to paint.
 */
@@ -12,52 +12,58 @@
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f8fbff;
-  --band: #d3e5ff;
-  --surface: #ffffff;
-  --surface-2: #ecf3ff;
-  --fg: #1b1e3a;
-  --muted: #4a4f78;
-  --hair: rgb(27 30 58 / 0.18);
-  --hair-strong: rgb(27 30 58 / 0.38);
-  --rule: #1b1e3a;
-  --accent: #5b3df5;
-  --accent-2: #2f6bd8;
-  --accent-3: #d0307f;
-  --accent-4: #11846f;
-  --accent-5: #b86f00;
+  --bg: #f8f2e8;
+  --band: #efe3d0;
+  --surface: #fffaf2;
+  --surface-2: #f3e8d8;
+  --fg: #2b1d14;
+  --muted: #6a5646;
+  --hair: rgb(43 29 20 / 0.18);
+  --hair-strong: rgb(43 29 20 / 0.38);
+  --rule: #2b1d14;
+  --accent: #a8431f;
+  --accent-2: #8a5a2b;
+  --accent-3: #a8431f;
+  --accent-4: #4f7a4a;
+  --accent-5: #9a6a14;
   --on-accent: #ffffff;
-  --hi: #ffc93c;
-  --ink: #1b1e3a;
-  --card-shadow: 6px 6px 0 #1b1e3a;
-  --line: #1b1e3a;
-  --shadow-c: #1b1e3a;
+  --hi: #e9b44c;
+  --ink: #2b1d14;
+  --card-shadow: 4px 4px 0 #2b1d14;
+  --line: #2b1d14;
+  --shadow-c: #2b1d14;
+  --bar-fg: #2b1d14;
+  --chip-bg: #2b1d14;
+  --chip-fg: #fbf3e4;
   --screen: #a9c8ff;
   --os-bg: #8fd3c3;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0d26;
-  --band: #1b1f58;
-  --surface: #1f2460;
-  --surface-2: #2a3070;
-  --fg: #f2efe6;
-  --muted: #aab0d6;
-  --hair: rgb(242 239 230 / 0.16);
-  --hair-strong: rgb(242 239 230 / 0.32);
-  --rule: #d9d3c0;
-  --accent: #b2a6ff;
-  --accent-2: #7fa8ff;
-  --accent-3: #ff8fc0;
-  --accent-4: #5fe0ae;
-  --accent-5: #ffd36b;
-  --on-accent: #0f1130;
-  --hi: #ffd23f;
-  --ink: #0f1130;
-  --card-shadow: 6px 6px 0 #05061a;
-  --line: #cfcbff;
-  --shadow-c: #05061a;
+  --bg: #17110c;
+  --band: #21170f;
+  --surface: #2a1f16;
+  --surface-2: #35271b;
+  --fg: #f3eadc;
+  --muted: #bba993;
+  --hair: rgb(243 234 220 / 0.16);
+  --hair-strong: rgb(243 234 220 / 0.32);
+  --rule: #d9c3a3;
+  --accent: #e58f64;
+  --accent-2: #d9a45f;
+  --accent-3: #e58f64;
+  --accent-4: #9fcf8f;
+  --accent-5: #e9b44c;
+  --on-accent: #1f1610;
+  --hi: #e9b44c;
+  --ink: #1f1610;
+  --card-shadow: 4px 4px 0 #0c0805;
+  --line: #cdb08a;
+  --shadow-c: #0c0805;
+  --bar-fg: #f3eadc;
+  --chip-bg: #f3eadc;
+  --chip-fg: #2a1d14;
   --screen: #27325c;
   --os-bg: #4aa391;
 }
@@ -89,25 +95,25 @@
 
 /* Night theme: on a band the windows would be almost the band's own colour, so they sit a step darker there */
 :root[data-theme='dark'] .band {
-  --surface: #10133f;
-  --surface-2: #1b2058;
+  --surface: #1a120c;
+  --surface-2: #281c13;
 }
 
-/* Title-bar hues of the page's windows (purple, blue, pink, lilac, yellow) */
+/* Title bars of the page's windows: one warm sand, so no card has a colour of its own */
 :root {
-  --tone-purple: #b4a8ff;
-  --tone-blue: #8fb8ff;
-  --tone-pink: #ff9fc8;
-  --tone-lilac: #d6cfff;
-  --tone-yellow: #ffc93c;
+  --tone-purple: #e8cfa6;
+  --tone-blue: #e8cfa6;
+  --tone-pink: #e8cfa6;
+  --tone-lilac: #e8cfa6;
+  --tone-yellow: #e8cfa6;
   --tone-tea: #8e2a1c;
 }
 :root[data-theme='dark'] {
-  --tone-purple: #a99bff;
-  --tone-blue: #7fb0ff;
-  --tone-pink: #ff8fc0;
-  --tone-lilac: #cbc3ff;
-  --tone-yellow: #ffd23f;
+  --tone-purple: #5c4430;
+  --tone-blue: #5c4430;
+  --tone-pink: #5c4430;
+  --tone-lilac: #5c4430;
+  --tone-yellow: #5c4430;
   --tone-tea: #a8402c;
 }
 
@@ -118,21 +124,21 @@
   --pastel-coral: #ff9a85;
   --pastel-pink: #ff9bb5;
   --pastel-sky: #9db8ff;
-  --tone-mint: #22b07d;
+  --tone-mint: #5f8f55;
 }
 :root[data-theme='dark'] {
   --pastel-yellow: #ffd36b;
-  --tone-mint: #5fe0ae;
+  --tone-mint: #8fbf7f;
 }
 
 /* The terminal keeps its own palette in both themes */
 :root {
-  --term-bg: #0d1021;
-  --term-fg: #d7e1ff;
-  --term-g: #6ee7b7;
-  --term-y: #ffd36b;
+  --term-bg: #1d1510;
+  --term-fg: #efe3d0;
+  --term-g: #9fd08a;
+  --term-y: #f0c46a;
   --term-r: #ff8a75;
-  --term-dim: #8a93c4;
+  --term-dim: #a8957d;
 }
 
 @theme inline {
@@ -226,7 +232,7 @@ h4 {
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
-  box-shadow: 3px 3px 0 var(--shadow-c);
+  box-shadow: 2px 2px 0 var(--shadow-c);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   cursor: pointer;
   text-decoration: none;
@@ -250,10 +256,11 @@ h4 {
   gap: 0.45rem;
   padding: 0.1rem 0.7rem;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0.5rem;
   background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.6;
 }
 /* a tag tinted with the hue in --tone */
@@ -278,34 +285,27 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.2rem 0.8rem 0.2rem 0.25rem;
+  padding: 0.25rem 0.8rem;
   border: 2px solid var(--line);
   border-radius: 0.6rem;
   background: var(--tone, var(--tone-purple));
-  color: #1b1e3a;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  color: var(--bar-fg);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.4;
-  box-shadow: 3px 3px 0 var(--shadow-c);
 }
+/* the running section numbers are gone */
 .eyebrow b {
-  display: grid;
-  place-items: center;
-  min-width: 1.6rem;
-  height: 1.4rem;
-  padding: 0 0.35rem;
-  border-radius: 0.35rem;
-  background: #1b1e3a;
-  color: #fffaf0;
-  font-weight: 700;
+  display: none;
 }
 
 /* mono label used inside cards (list headings, small captions) */
 .label {
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -324,7 +324,7 @@ h4 {
   padding: 0.5rem 0.9rem;
   border-bottom: 2px solid var(--line);
   background: var(--tone, var(--tone-purple));
-  color: #1b1e3a;
+  color: var(--bar-fg);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -341,7 +341,7 @@ h4 {
 }
 .lift:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--shadow-c);
+  box-shadow: 6px 6px 0 var(--shadow-c);
 }
 
 /* highlighted word: a marker stripe in the page's yellow */
@@ -349,7 +349,7 @@ h4 {
   padding: 0 0.18em;
   border-radius: 0.2em;
   background: var(--hi);
-  color: #1b1e3a;
+  color: var(--ink);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -488,7 +488,7 @@ kbd {
 }
 .term-chip:hover {
   background: var(--term-g);
-  color: #0d1021;
+  color: #1d1510;
   border-color: var(--term-g);
 }
 

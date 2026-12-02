@@ -35,7 +35,7 @@ function Pipeline() {
     <ol className="mt-4 grid gap-3 sm:grid-cols-5">
       {THESIS.pipeline.map(([title, text], i) => (
         <li key={title} className="panel p-4">
-          <span className="grid h-6 w-6 place-items-center rounded-md border-2 border-line bg-[var(--tone-purple)] font-mono text-xs font-bold text-[#1b1e3a]">{i + 1}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-md border-2 border-line bg-[var(--tone-purple)] font-mono text-xs font-bold text-[var(--bar-fg)]">{i + 1}</span>
           <p className="mt-3 font-semibold leading-tight">{title}</p>
           <p className="mt-1 text-sm leading-snug text-muted">{text}</p>
         </li>

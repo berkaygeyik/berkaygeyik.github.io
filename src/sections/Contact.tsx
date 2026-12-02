@@ -108,7 +108,7 @@ export function Contact() {
             <div className="card overflow-hidden" style={{ boxShadow: '4px 4px 0 var(--line)' }}>
               <div className="titlebar" style={{ '--tone': 'var(--tone-yellow)' } as CSSProperties}>
                 <span>new-message.eml</span>
-                <span aria-hidden className="grid h-5 w-5 place-items-center rounded border-2 border-[#1b1e3a] bg-[#fffaf0] text-[0.65rem] leading-none">
+                <span aria-hidden className="grid h-5 w-5 place-items-center rounded border-2 border-[var(--bar-fg)] bg-[var(--surface)] text-[0.65rem] leading-none">
                   ×
                 </span>
               </div>
@@ -150,7 +150,7 @@ export function Contact() {
                 {...(r.href.endsWith('.pdf') ? { download: true } : {})}
               >
                 <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-line" style={{ background: r.tone }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1e3a" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--bar-fg)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                     {r.icon}
                   </svg>
                 </span>

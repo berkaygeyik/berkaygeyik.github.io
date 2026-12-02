@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from 'react'
  */
 export function WinCard({
   file,
-  n,
+  n: _n,
   tone = 'var(--tone-purple)',
   children,
   className = '',
@@ -27,11 +27,10 @@ export function WinCard({
     <Tag className={`card rv overflow-hidden ${className}`} style={{ '--tone': tone } as CSSProperties}>
       <div className="titlebar">
         <span className="flex min-w-0 items-center gap-2.5">
-          {n && <span className="rounded bg-[#1b1e3a] px-1.5 text-[#fffaf0]">{n}</span>}
           <span className="min-w-0 truncate">{file}</span>
         </span>
         {right ?? (
-          <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded border-2 border-[#1b1e3a] bg-[#fffaf0] text-[0.65rem] leading-none">
+          <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded border-2 border-[var(--bar-fg)] bg-[var(--surface)] text-[0.65rem] leading-none">
             ×
           </span>
         )}

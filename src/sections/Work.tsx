@@ -71,7 +71,7 @@ function Parts({ parts, tone }: { parts: { title: string; text: string }[]; tone
           <li key={t.title} className="panel flex items-start gap-3 p-3">
             <span
               aria-hidden
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-line font-mono text-sm font-bold text-[#1b1e3a]"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-md border-2 border-line font-mono text-sm font-bold text-[var(--bar-fg)]"
               style={{ background: tone }}
             >
               {i + 1}
@@ -110,7 +110,7 @@ function CarotidSteps() {
     <ol className="mt-5 flex flex-1 flex-col gap-3">
       {CAROTID_STEPS.map(([title, text], i) => (
         <li key={title} className="panel flex flex-1 items-center gap-4 p-4">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-line bg-[var(--tone-pink)] font-mono text-sm font-bold text-[#1b1e3a]">{i + 1}</span>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md border-2 border-line bg-[var(--tone-pink)] font-mono text-sm font-bold text-[var(--bar-fg)]">{i + 1}</span>
           <div>
             <p className="font-semibold leading-tight">{title}</p>
             <p className="mt-1 text-sm leading-snug text-muted">{text}</p>
@@ -201,7 +201,7 @@ function Goals({ goals }: { goals: string[] }) {
         {goals.map((g, gi) => (
           <li key={g} className="panel flex items-center gap-2.5 p-2.5 text-sm font-medium">
             <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line" style={{ background: GOAL_TONES[gi] }}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1b1e3a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--bar-fg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 {GOAL_ICONS[gi]}
               </svg>
             </span>
@@ -401,7 +401,7 @@ export function Work() {
         className="card lift mt-12 flex items-center gap-4 p-4 sm:p-5"
       >
         <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-line" style={{ background: 'var(--tone-lilac)' }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1e3a" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--bar-fg)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.800-.3 5.800-1.400 5.800-6.200a4.800 4.800 0 0 0-1.300-3.300 4.500 4.500 0 0 0-.1-3.300s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.200 5.400 2.500 5.400 2.500a4.500 4.500 0 0 0-.1 3.300A4.800 4.800 0 0 0 4 9.100c0 4.800 3 5.900 5.800 6.200a3 3 0 0 0-.8 2.300V21" />
           </svg>
         </span>
