@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Pins } from '../lib/cafe'
 
-type Load = 'idle' | 'ready' | 'unsupported'
+// 'failed' = the 3D code could not be loaded (for example after a new version went live), 'unsupported' = the browser would not start WebGL
+type Load = 'idle' | 'ready' | 'unsupported' | 'failed'
 
 // what the barista says when you click him (in order, then around again)
 const LINES = [
@@ -31,6 +32,7 @@ export function CafeScene() {
   const [caption, setCaption] = useState('')
   const [pouring, setPouring] = useState(false)
   const [used, setUsed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -86,7 +88,7 @@ export function CafeScene() {
             setLoad('unsupported')
           }
         })
-        .catch(() => !cancelled && setLoad('unsupported'))
+        .catch(() => !cancelled && setLoad('failed'))
     }
 
     // load the 3D code only when the scene is close to the screen
@@ -109,7 +111,7 @@ export function CafeScene() {
       timers.current = []
       dispose?.()
     }
-  }, [])
+  }, [attempt])
 
   const brew = () => brewRef.current?.()
 
@@ -123,7 +125,29 @@ export function CafeScene() {
         <div className="absolute inset-0 grid place-items-center p-6">
           <div className="max-w-xs text-center">
             <p className="font-display text-xl font-bold">The café scene needs WebGL.</p>
-            <p className="mt-2 text-muted">Your browser can’t draw it. The coffee is fine, though.</p>
+            <p className="mt-2 text-muted">Your browser did not start it. Sometimes a second try works. The coffee is fine, though.</p>
+            <button
+              type="button"
+              className="btn mt-4"
+              onClick={() => {
+                setLoad('idle')
+                setAttempt((n) => n + 1)
+              }}
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )}
+
+      {load === 'failed' && (
+        <div className="absolute inset-0 grid place-items-center p-6">
+          <div className="max-w-xs text-center">
+            <p className="font-display text-xl font-bold">The café scene did not load.</p>
+            <p className="mt-2 text-muted">The page may have been updated while it was open. A reload fixes that.</p>
+            <button type="button" className="btn btn-primary mt-4" onClick={() => window.location.reload()}>
+              Reload the page
+            </button>
           </div>
         </div>
       )}
