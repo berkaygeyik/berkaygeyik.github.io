@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 /*
-  Design language: "teal desktop".
-  The page borrows the look of the computer in the room: thick deep-teal outlines, hard offset shadows, one calm tone for window title bars,
-  an amber primary button and a pale teal-grey (day) or deep teal (night) desktop.
+  Design language: "charcoal desktop".
+  The page borrows the look of the computer in the room: thick charcoal outlines, hard offset shadows, one calm tone for window title bars,
+  an orange accent with an amber primary button, on a warm grey (day) or near-black (night) desktop.
   Headings, labels and buttons use the normal grotesk; the pixel font stays inside the room, the computer and the terminal.
   Everything is static CSS: no blur, no gradients, no animation, so it stays cheap to paint.
 */
@@ -12,58 +12,58 @@
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f1f6f5;
-  --band: #dfeceb;
-  --surface: #fbfefd;
-  --surface-2: #e6f1f0;
-  --fg: #0f2a2e;
-  --muted: #4a6468;
-  --hair: rgb(15 42 46 / 0.18);
-  --hair-strong: rgb(15 42 46 / 0.38);
-  --rule: #0f2a2e;
-  --accent: #0e7c86;
-  --accent-2: #1a6f9c;
-  --accent-3: #0e7c86;
+  --bg: #f6f5f3;
+  --band: #eae8e4;
+  --surface: #ffffff;
+  --surface-2: #f0eeea;
+  --fg: #1a1a1a;
+  --muted: #5a5853;
+  --hair: rgb(26 26 26 / 0.18);
+  --hair-strong: rgb(26 26 26 / 0.38);
+  --rule: #1a1a1a;
+  --accent: #c2410c;
+  --accent-2: #8a5a2b;
+  --accent-3: #d9480f;
   --accent-4: #3f7d4e;
   --accent-5: #9a6a14;
   --on-accent: #ffffff;
-  --hi: #f2b84b;
-  --ink: #0f2a2e;
-  --card-shadow: 4px 4px 0 #0f2a2e;
-  --line: #0f2a2e;
-  --shadow-c: #0f2a2e;
-  --bar-fg: #0f2a2e;
-  --chip-bg: #0f2a2e;
-  --chip-fg: #eaf6f4;
+  --hi: #ffa94d;
+  --ink: #1a1a1a;
+  --card-shadow: 4px 4px 0 #1a1a1a;
+  --line: #1a1a1a;
+  --shadow-c: #1a1a1a;
+  --bar-fg: #1a1a1a;
+  --chip-bg: #1a1a1a;
+  --chip-fg: #f6f5f3;
   --screen: #a9c8ff;
   --os-bg: #8fd3c3;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0a1a1c;
-  --band: #102426;
-  --surface: #16302f;
-  --surface-2: #1d3c3b;
-  --fg: #e6f4f2;
-  --muted: #9bb8b6;
-  --hair: rgb(230 244 242 / 0.16);
-  --hair-strong: rgb(230 244 242 / 0.32);
-  --rule: #86b5b3;
-  --accent: #5fd0d6;
-  --accent-2: #7fb6e8;
-  --accent-3: #5fd0d6;
+  --bg: #121110;
+  --band: #1b1a18;
+  --surface: #232120;
+  --surface-2: #2d2b28;
+  --fg: #f3f1ed;
+  --muted: #a9a49c;
+  --hair: rgb(243 241 237 / 0.16);
+  --hair-strong: rgb(243 241 237 / 0.32);
+  --rule: #c9c4bb;
+  --accent: #ff8a4c;
+  --accent-2: #e0a36b;
+  --accent-3: #ff8a4c;
   --accent-4: #8fd9a8;
-  --accent-5: #f2b84b;
-  --on-accent: #0a1a1c;
-  --hi: #f2b84b;
-  --ink: #0a1a1c;
-  --card-shadow: 4px 4px 0 #040c0d;
-  --line: #86b5b3;
-  --shadow-c: #040c0d;
-  --bar-fg: #e6f4f2;
-  --chip-bg: #e6f4f2;
-  --chip-fg: #0f2a2e;
+  --accent-5: #ffa94d;
+  --on-accent: #121110;
+  --hi: #ffa94d;
+  --ink: #121110;
+  --card-shadow: 4px 4px 0 #000000;
+  --line: #c9c4bb;
+  --shadow-c: #000000;
+  --bar-fg: #f3f1ed;
+  --chip-bg: #f3f1ed;
+  --chip-fg: #1a1a1a;
   --screen: #27325c;
   --os-bg: #4aa391;
 }
@@ -95,25 +95,25 @@
 
 /* Night theme: on a band the windows would be almost the band's own colour, so they sit a step darker there */
 :root[data-theme='dark'] .band {
-  --surface: #0d1f21;
-  --surface-2: #173130;
+  --surface: #181716;
+  --surface-2: #232120;
 }
 
 /* Title bars of the page's windows: one calm tone, so no card has a colour of its own */
 :root {
-  --tone-purple: #cfe5e3;
-  --tone-blue: #cfe5e3;
-  --tone-pink: #cfe5e3;
-  --tone-lilac: #cfe5e3;
-  --tone-yellow: #cfe5e3;
+  --tone-purple: #e6e2db;
+  --tone-blue: #e6e2db;
+  --tone-pink: #e6e2db;
+  --tone-lilac: #e6e2db;
+  --tone-yellow: #e6e2db;
   --tone-tea: #8e2a1c;
 }
 :root[data-theme='dark'] {
-  --tone-purple: #1f4a4d;
-  --tone-blue: #1f4a4d;
-  --tone-pink: #1f4a4d;
-  --tone-lilac: #1f4a4d;
-  --tone-yellow: #1f4a4d;
+  --tone-purple: #3b3733;
+  --tone-blue: #3b3733;
+  --tone-pink: #3b3733;
+  --tone-lilac: #3b3733;
+  --tone-yellow: #3b3733;
   --tone-tea: #a8402c;
 }
 
@@ -133,12 +133,12 @@
 
 /* The terminal keeps its own palette in both themes */
 :root {
-  --term-bg: #0c1b1e;
-  --term-fg: #dcefed;
+  --term-bg: #161412;
+  --term-fg: #ece9e4;
   --term-g: #8fd9a8;
-  --term-y: #f2b84b;
-  --term-r: #ff8a75;
-  --term-dim: #86a3a1;
+  --term-y: #ffa94d;
+  --term-r: #ff7a59;
+  --term-dim: #9d978e;
 }
 
 @theme inline {
@@ -557,7 +557,7 @@ kbd {
 }
 .term-chip:hover {
   background: var(--term-g);
-  color: #0c1b1e;
+  color: #161412;
   border-color: var(--term-g);
 }
 
