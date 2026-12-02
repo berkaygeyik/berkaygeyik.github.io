@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SectionIcon } from './SectionIcon'
 
 /**
  * A page section: a full-width band with a hairline on top. Bands alternate between the plain desktop colour and a
@@ -19,6 +20,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`sec-top relative ${band ? 'band' : ''}`}>
+      <SectionIcon id={id} />
       <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-20 sm:px-8 lg:pb-28 lg:pt-28">
         <div className="min-w-0">{children}</div>
       </div>

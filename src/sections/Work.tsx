@@ -273,7 +273,7 @@ function Compact({ p, n, as }: { p: Project | SmallProject; n: string; as?: 'li'
   return (
     <WinCard as={as} file={p.file} n={n} tone={tone} className="h-full" bodyClassName="p-5 sm:p-6">
       {/* every small card has the same cover shape, so the titles of two cards side by side line up */}
-      <div className="relative">
+      <div className="cover-zoom relative">
         <Shots kind={p.id} shots={shots} ratio="aspect-video" />
         {p.sketch && !p.shots?.length && (
           <p className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] rounded-lg border border-hairstrong bg-surface px-2.5 py-1 text-xs font-semibold leading-snug text-fg">
@@ -357,7 +357,9 @@ function Lead({ p, n }: { p: Project; n: string }) {
             </ul>
           ) : (
             <>
-              <Shots kind={p.id} shots={p.shots} ratio={p.sketch && !p.shots?.length ? 'aspect-square' : undefined} />
+              <div className="cover-zoom">
+                <Shots kind={p.id} shots={p.shots} ratio={p.sketch && !p.shots?.length ? 'aspect-square' : undefined} />
+              </div>
               {p.sketch && !p.shots?.length && <SketchNote />}
             </>
           )}

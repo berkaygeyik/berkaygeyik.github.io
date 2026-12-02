@@ -781,22 +781,64 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
   }
 
   /* ---------- theme ---------- */
+  // The first call sets the colours at once; later calls (day/night switch) fade them over about half a second.
+  let firstTheme = true
+  let themeTok = 0
   const applyTheme = () => {
+    const prev = theme
     theme = themeOf()
-    for (const m of mats.values()) m.color.set(COLORS[theme][m.userData.role as string] ?? '#ff00ff')
+    const redraw = () => {
+      drawScreen()
+      drawWindow()
+      drawNeon()
+      drawArcade()
+      drawTablet()
+    }
     const L = LIGHTS[theme]
-    ambient.color.set(L.amb[0])
-    ambient.intensity = L.amb[1]
-    sun.color.set(L.sun[0])
-    sun.intensity = L.sun[1]
-    lampLight.intensity = L.lamp
-    bulbMat.color.set(L.bulb)
-    drawScreen()
-    drawWindow()
-    drawNeon()
-    drawArcade()
-    drawTablet()
-    request()
+    const instant = firstTheme || prev === theme || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (instant) {
+      firstTheme = false
+      themeTok++
+      for (const m of mats.values()) m.color.set(COLORS[theme][m.userData.role as string] ?? '#ff00ff')
+      ambient.color.set(L.amb[0])
+      ambient.intensity = L.amb[1]
+      sun.color.set(L.sun[0])
+      sun.intensity = L.sun[1]
+      lampLight.intensity = L.lamp
+      bulbMat.color.set(L.bulb)
+      redraw()
+      request()
+      return
+    }
+    const tok = ++themeTok
+    const list = [...mats.values()].map((m) => ({ m, from: m.color.clone(), to: new THREE.Color(COLORS[theme][m.userData.role as string] ?? '#ff00ff') }))
+    const fromAmb = { c: ambient.color.clone(), i: ambient.intensity }
+    const fromSun = { c: sun.color.clone(), i: sun.intensity }
+    const fromLamp = lampLight.intensity
+    const fromBulb = bulbMat.color.clone()
+    const toAmb = new THREE.Color(L.amb[0])
+    const toSun = new THREE.Color(L.sun[0])
+    const toBulb = new THREE.Color(L.bulb)
+    let t0 = 0
+    let drawn = false
+    addTask((now) => {
+      if (tok !== themeTok) return false
+      if (!t0) t0 = now
+      const p = Math.min(1, (now - t0) / 520)
+      const e = p * p * (3 - 2 * p)
+      for (const { m, from, to } of list) m.color.copy(from).lerp(to, e)
+      ambient.color.copy(fromAmb.c).lerp(toAmb, e)
+      ambient.intensity = fromAmb.i + (L.amb[1] - fromAmb.i) * e
+      sun.color.copy(fromSun.c).lerp(toSun, e)
+      sun.intensity = fromSun.i + (L.sun[1] - fromSun.i) * e
+      lampLight.intensity = fromLamp + (L.lamp - fromLamp) * e
+      bulbMat.color.copy(fromBulb).lerp(toBulb, e)
+      if (!drawn && p >= 0.5) {
+        drawn = true
+        redraw()
+      }
+      return p < 1
+    })
   }
   applyTheme()
   // the neon text uses the pixel font; redraw once it is ready
@@ -968,6 +1010,49 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
     })
     request()
   }
+  /* ---------- the room turns a few degrees towards the pointer ---------- */
+  const par = { x: 0, y: 0, tx: 0, ty: 0, on: false }
+  const restOffset = new THREE.Vector3().copy(camera.position).sub(new THREE.Vector3(0, 2.2, 0))
+  const placeCam = () => {
+    const yaw = par.x * 0.052 // radians, about 3 degrees at the screen edge
+    const c = Math.cos(yaw)
+    const s = Math.sin(yaw)
+    camera.position.set(restOffset.x * c + restOffset.z * s, restOffset.y + par.y * 0.8, -restOffset.x * s + restOffset.z * c)
+    camera.position.y += 2.2
+    camera.lookAt(0, 2.2, 0)
+    camera.updateMatrixWorld()
+    camera.matrixWorldInverse.copy(camera.matrixWorld).invert()
+    layoutPins()
+  }
+  const parTask = () => {
+    par.x += (par.tx - par.x) * 0.1
+    par.y += (par.ty - par.y) * 0.1
+    const done = Math.abs(par.tx - par.x) < 0.002 && Math.abs(par.ty - par.y) < 0.002
+    if (done) {
+      par.x = par.tx
+      par.y = par.ty
+    }
+    if (!zooming && !zoomedIn) placeCam()
+    if (done) par.on = false
+    return !done
+  }
+  const parTo = (x: number, y: number) => {
+    par.tx = x
+    par.ty = y
+    if (!par.on) {
+      par.on = true
+      addTask(parTask)
+    }
+  }
+  const onPointerAny = (e: PointerEvent) => {
+    if (e.pointerType === 'touch' || reduce() || zooming || zoomedIn || !visible) return
+    parTo((e.clientX / window.innerWidth - 0.5) * 2, (e.clientY / window.innerHeight - 0.5) * 2)
+  }
+  const onWindowLeave = () => parTo(0, 0)
+  if (!reduce()) {
+    window.addEventListener('pointermove', onPointerAny, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onWindowLeave)
+  }
   const SHELL = new Set(['floor', 'wallL', 'wallR', 'rug'])
   const items = scene.children
     .filter((o) => !(o as THREE.Light).isLight && !((o as THREE.Mesh).isMesh && SHELL.has((o as THREE.Mesh).material instanceof THREE.Material ? ((o as THREE.Mesh).material as THREE.Material).userData.role : '')))
@@ -1003,6 +1088,8 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
       const instant = reduce() || !visible
       const dur = dir === 'in' ? 950 : 800
       zooming = true
+      par.x = par.y = par.tx = par.ty = 0
+      placeCam()
       hover(null, 0, 0)
       const finish = () => {
         view.cx = to.cx
@@ -1121,6 +1208,8 @@ export function createRoom(canvas: HTMLCanvasElement, handlers: RoomHandlers): R
       io.disconnect()
       ro.disconnect()
       mo.disconnect()
+      window.removeEventListener('pointermove', onPointerAny)
+      document.documentElement.removeEventListener('pointerleave', onWindowLeave)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerleave', onLeave)
       canvas.removeEventListener('click', onClick)

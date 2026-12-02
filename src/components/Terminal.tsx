@@ -336,7 +336,55 @@ export function Terminal({ variant }: { variant: 'window' | 'page' }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const [lines, setLines] = useState<Line[]>(startLines)
+  // The page terminal types its first command when it scrolls into view (not for reduced motion, not in the window).
+  const auto = useMemo(() => !inWindow && typeof IntersectionObserver !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches, [inWindow])
+  const [lines, setLines] = useState<Line[]>(auto ? startLines.slice(0, 1) : startLines)
+  const [typed, setTyped] = useState<string | null>(null)
+  const playing = useRef(auto)
+  const timers = useRef<number[]>([])
+  const rootRef = useRef<HTMLDivElement>(null)
+  const stopPlay = useCallback(() => {
+    timers.current.forEach((id) => window.clearTimeout(id))
+    timers.current = []
+    playing.current = false
+    setTyped(null)
+  }, [])
+  useEffect(() => {
+    const el = rootRef.current
+    if (!auto || !el) return
+    const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(() => playing.current && fn(), ms))
+    const word = 'whoami'
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return
+        io.disconnect()
+        let i = 0
+        const type = () => {
+          i++
+          setTyped(word.slice(0, i))
+          if (i < word.length) later(type, 80 + Math.random() * 70)
+          else
+            later(() => {
+              setTyped(null)
+              setLines(startLines.slice(0, 2))
+              startLines.slice(2).forEach((l, k) =>
+                later(() => {
+                  setLines((cur) => [...cur, l])
+                  if (k === startLines.length - 3) playing.current = false
+                }, 200 * (k + 1)),
+              )
+            }, 350)
+        }
+        later(type, 350)
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      timers.current.forEach((id) => window.clearTimeout(id))
+    }
+  }, [auto, startLines])
   const [value, setValue] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
@@ -354,6 +402,9 @@ export function Terminal({ variant }: { variant: 'window' | 'page' }) {
     (cmd: string) => {
       const text = cmd.trim()
       if (!text) return
+      // if the intro is still typing, finish it first so nothing is lost
+      const wasPlaying = playing.current
+      if (wasPlaying) stopPlay()
       hist.current.push(text)
       histPos.current = -1
       const res = run(text, { desk: deskRef.current, inWindow, history: hist.current })
@@ -362,12 +413,12 @@ export function Terminal({ variant }: { variant: 'window' | 'page' }) {
         return
       }
       setLines((cur) => [
-        ...cur,
+        ...(wasPlaying ? startLines : cur),
         { id: nextId(), kind: 'in', node: text },
         ...res.map((node) => ({ id: nextId(), kind: 'out' as const, node })),
       ])
     },
-    [inWindow],
+    [inWindow, startLines, stopPlay],
   )
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -399,7 +450,7 @@ export function Terminal({ variant }: { variant: 'window' | 'page' }) {
   }
 
   return (
-    <div className={`term flex flex-col ${inWindow ? 'h-full' : 'h-[26rem] sm:h-[28rem]'}`} onClick={() => inputRef.current?.focus({ preventScroll: true })}>
+    <div ref={rootRef} className={`term flex flex-col ${inWindow ? 'h-full' : 'h-[26rem] sm:h-[28rem]'}`} onClick={() => inputRef.current?.focus({ preventScroll: true })}>
       <div ref={logRef} role="log" aria-label="Terminal output" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 pb-2 pt-3">
         {lines.map((l) =>
           l.kind === 'in' ? (
@@ -409,6 +460,12 @@ export function Terminal({ variant }: { variant: 'window' | 'page' }) {
           ) : (
             <div key={l.id}>{l.node}</div>
           ),
+        )}
+        {typed !== null && (
+          <div aria-hidden>
+            <span className={G}>$</span> {typed}
+            <span className="caret" />
+          </div>
         )}
       </div>
 

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { SITE } from '../lib/config'
 import { useDesk } from '../lib/desk'
 import { WinCard } from '../components/WinCard'
+import { SectionIcon } from '../components/SectionIcon'
 
 const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`
 
@@ -70,6 +71,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative">
+      <SectionIcon id="contact" />
       <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-20 sm:px-8 lg:pb-28 lg:pt-28">
         <WinCard as="div" file="hello.txt" tone="var(--tone-pink)" bodyClassName="p-6 sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center">
@@ -91,7 +93,16 @@ export function Contact() {
                   Write me an email
                 </a>
                 <button type="button" onClick={copy} className="btn" aria-live="polite">
-                  {copied ? 'Copied!' : 'Copy address'}
+                  {copied ? (
+                    <>
+                      <svg aria-hidden viewBox="0 0 16 16" className="tick h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 8.5l3.2 3.2L13 4.8" />
+                      </svg>
+                      Copied!
+                    </>
+                  ) : (
+                    'Copy address'
+                  )}
                 </button>
               </div>
             </div>

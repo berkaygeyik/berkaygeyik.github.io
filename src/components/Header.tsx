@@ -30,6 +30,27 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
     }
     return () => io.disconnect()
   }, [])
+  // thin progress line under the header: how far down the page you are
+  const barRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      barRef.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
   // one marker slides to the link of the current section
   const navRef = useRef<HTMLDivElement>(null)
   const [pill, setPill] = useState({ x: 0, w: 0, on: false, anim: false })
@@ -100,6 +121,7 @@ export function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
           </button>
         </div>
       </nav>
+      <span ref={barRef} aria-hidden className="scroll-bar" />
     </header>
   )
 }
