@@ -344,8 +344,8 @@ function Lead({ p, n }: { p: Project; n: string }) {
   const tone = TONES[p.id]
   return (
     <WinCard file={p.file} n={n} tone={tone}>
-      <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
+      <div className={`grid gap-x-10 gap-y-8 lg:grid-cols-[1.05fr_0.95fr] ${p.facts ? 'items-stretch' : 'items-start'}`}>
+        <div className={p.facts ? 'flex flex-col' : undefined}>
           {p.highlights ? (
             <ul className="grid gap-3">
               {p.highlights.map((h) => (
@@ -358,10 +358,20 @@ function Lead({ p, n }: { p: Project; n: string }) {
           ) : (
             <>
               <div className="cover-zoom">
-                <Shots kind={p.id} shots={p.shots} ratio={p.sketch && !p.shots?.length ? 'aspect-square' : undefined} />
+                <Shots kind={p.id} shots={p.shots} ratio={p.sketch && !p.shots?.length ? (p.facts ? 'aspect-[5/6]' : 'aspect-square') : undefined} />
               </div>
               {p.sketch && !p.shots?.length && <SketchNote />}
             </>
+          )}
+          {p.facts && (
+            <ul className="mt-auto grid grid-cols-3 gap-3 pt-6">
+              {p.facts.map((f) => (
+                <li key={f.value} className="panel flex flex-col p-3.5">
+                  <span className="grad-text block whitespace-nowrap text-2xl font-bold leading-none tracking-tight sm:text-3xl">{f.value}</span>
+                  <span className="mt-2 block text-xs leading-snug text-muted">{f.label}</span>
+                </li>
+              ))}
+            </ul>
           )}
           {p.goals && (
             <div className="mt-6">
@@ -376,6 +386,7 @@ function Lead({ p, n }: { p: Project; n: string }) {
             {p.status && <Status>{p.status}</Status>}
           </div>
           <h3 className="mt-3 text-3xl sm:text-4xl">{p.title}</h3>
+          {p.tagline && <p className="mt-2 text-sm italic text-muted">{p.tagline}</p>}
           <p className="mt-4">{p.description}</p>
           {p.outcome && <Note label="Result" tone={tone}>{p.outcome}</Note>}
           {p.note && <Note label={p.note.label} tone={tone}>{p.note.text}</Note>}

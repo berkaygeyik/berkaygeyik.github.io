@@ -21,6 +21,10 @@ export interface Project {
   description: string
   /** What the project was meant to achieve, shown as small tiles. */
   goals?: string[]
+  /** One line under the title, e.g. what the name means. */
+  tagline?: string
+  /** Small number tiles under the cover. */
+  facts?: { value: string; label: string }[]
   /** How it went, only what is actually known. */
   outcome?: string
   /** Big numbers for the card (used by the thesis). */
@@ -48,19 +52,25 @@ export const FEATURED: Project[] = [
     title: 'Tagbogen',
     kind: 'Shift planning for cafés · in development',
     status: 'In development',
+    tagline: 'Tagbogen is German for the arc the sun draws across the sky. The logo comes from that arc.',
     description:
-      'Tagbogen is a web app for shift planning in small cafés and restaurants. Their plans often live in Excel and WhatsApp, where rest times are easy to miss and everyone’s availability is scattered across chats. Tagbogen checks the rules while you plan, suggests a fair draft in seconds and offers one-click fixes. The name is German for the arc the sun draws across the sky, and the logo comes from that arc. The idea, the product design, the architecture and the full-stack build are mine. A partner looks after marketing and the legal and privacy documents. It is not live yet: it is in active development and a pilot is being prepared.',
+      'Plans in small cafés and restaurants often live in Excel and WhatsApp. Tagbogen checks labour and staffing rules while you plan, suggests a fair draft schedule in seconds and offers one-click fixes. The idea, the product design, the architecture and the full-stack build are mine. A partner looks after marketing and the legal and privacy documents. It is not live yet: it is in active development and a pilot is being prepared.',
+    facts: [
+      { value: '~570', label: 'automated tests' },
+      { value: '63/63', label: 'cells read from a real weekly plan' },
+      { value: 'DE · EN', label: 'interface languages' },
+    ],
     parts: [
       { title: 'Plan editor', text: 'One table of people and days, quick to fill in from the keyboard. Week, two-week and month plans, as a draft or published.' },
       { title: 'Live rule check', text: 'Rest between shifts, hour limits, availability, minimum staffing and “nobody alone on a hard shift” are checked while you plan. Each café chooses how strict every rule is.' },
       { title: 'Plan proposal', text: 'A draft without rule breaks in a few seconds, with hard and weekend shifts spread fairly over past weeks. Cells you filled in by hand stay locked.' },
       { title: 'Fixes, cover and swaps', text: 'Small suggested changes for every warning, the best one marked and all of them undoable. For a sick call, replacements that fit the rules are ranked; two people can swap days.' },
       { title: 'Import and share', text: 'Bring in old plans from PDF, Excel or a screenshot, and availability from WhatsApp messages. Share the plan as a message, an image or PDF, or an expiring link.' },
-      { title: 'Privacy and quality', text: 'Staff are never scored and no health details are stored. Two-factor login, German and English, works on a phone, EU hosting planned. One rule engine runs in the browser and on the server, backed by about 570 automated tests.' },
+      { title: 'Privacy and quality', text: 'Staff are never scored and no health details are stored. Two-factor login, German and English, works on a phone, EU hosting planned. One rule engine runs in the browser and on the server.' },
     ],
     note: {
       label: 'A decision I made',
-      text: 'I first let a language model write the plan. It took one to two minutes, ran into usage limits, still broke rules and meant sending staff data out. So I wrote a rule-based search that checks every candidate against the rules. It finishes in seconds, gives the same plan for the same input and keeps the data where it is. A language model is now only an optional helper for reading messy chat messages.',
+      text: 'I first let a language model write the plans. It took one to two minutes, hit usage limits, still broke rules and sent staff data out. So I wrote a rule-based search that checks every candidate against the rules. It takes seconds and keeps the data in the app. A language model is now only an optional helper for messy chat messages.',
     },
     next: 'Server setup and a legal review of the texts, then a trial next to the current Excel plan, then a mobile view for the team.',
     sketch: true,
