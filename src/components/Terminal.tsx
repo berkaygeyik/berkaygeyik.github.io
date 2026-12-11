@@ -50,7 +50,7 @@ const entryOf = (id: string) => {
 }
 const SLUGS: Record<string, { title: string; text: string; link?: string }> = {
   cafe: entryOf('cafe'),
-  'cafe-app': entryOf('cafeapp'),
+  tagbogen: entryOf('cafeapp'),
   thesis: entryOf('thesis'),
   'my-customer-space': entryOf('loyalty'),
   'toxic-man': entryOf('graphics'),

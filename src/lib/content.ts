@@ -44,27 +44,27 @@ export interface Project {
 export const FEATURED: Project[] = [
   {
     id: 'cafeapp',
-    file: 'cafe-app.app',
-    title: 'Café management app',
-    kind: 'Product project · in development',
+    file: 'tagbogen.app',
+    title: 'Tagbogen',
+    kind: 'Shift planning for cafés · in development',
     status: 'In development',
     description:
-      'A web app for planning shifts and managing the team in small cafés. It comes from my own work behind the counter: plans live in Excel and WhatsApp, the hard shifts end up unevenly spread, rest times get missed and everyone’s availability is scattered across chats. The idea, the product design and the full-stack build are mine. A partner looks after the legal and data-protection side. It is not live yet: everything runs on made-up demo data while a pilot is being prepared.',
+      'Tagbogen is a web app for shift planning in small cafés and restaurants. Their plans often live in Excel and WhatsApp, where rest times are easy to miss and everyone’s availability is scattered across chats. Tagbogen checks the rules while you plan, suggests a fair draft in seconds and offers one-click fixes. The name is German for the arc the sun draws across the sky, and the logo comes from that arc. The idea, the product design, the architecture and the full-stack build are mine. A partner looks after marketing and the legal and privacy documents. It is not live yet: it is in active development and a pilot is being prepared.',
     parts: [
-      { title: 'Plan editor', text: 'Week and month plans as one simple table, quick to fill in from the keyboard.' },
-      { title: 'Live rule check', text: 'Rest times, hour limits, availability and minimum staffing are checked while you plan, each problem with a suggested fix.' },
-      { title: 'Plan proposal', text: 'A full plan in a few seconds, with the hard and weekend shifts spread fairly.' },
-      { title: 'Swaps and cover', text: 'Finding a substitute and swapping shifts, also between branches.' },
-      { title: 'Import and share', text: 'Bring in old plans from PDF, Excel or a photo. Share the result as a message, an image or a link.' },
-      { title: 'Privacy first', text: 'German and English, works on a phone, two-factor login. Built around German data protection, with EU hosting planned.' },
+      { title: 'Plan editor', text: 'One table of people and days, quick to fill in from the keyboard. Week, two-week and month plans, as a draft or published.' },
+      { title: 'Live rule check', text: 'Rest between shifts, hour limits, availability, minimum staffing and “nobody alone on a hard shift” are checked while you plan. Each café chooses how strict every rule is.' },
+      { title: 'Plan proposal', text: 'A draft without rule breaks in a few seconds, with hard and weekend shifts spread fairly over past weeks. Cells you filled in by hand stay locked.' },
+      { title: 'Fixes, cover and swaps', text: 'Small suggested changes for every warning, the best one marked and all of them undoable. For a sick call, replacements that fit the rules are ranked; two people can swap days.' },
+      { title: 'Import and share', text: 'Bring in old plans from PDF, Excel or a screenshot, and availability from WhatsApp messages. Share the plan as a message, an image or PDF, or an expiring link.' },
+      { title: 'Privacy and quality', text: 'Staff are never scored and no health details are stored. Two-factor login, German and English, works on a phone, EU hosting planned. One rule engine runs in the browser and on the server, backed by about 570 automated tests.' },
     ],
     note: {
       label: 'A decision I made',
       text: 'I first let a language model write the plan. It took one to two minutes, ran into usage limits, still broke rules and meant sending staff data out. So I wrote a rule-based search that checks every candidate against the rules. It finishes in seconds, gives the same plan for the same input and keeps the data where it is. A language model is now only an optional helper for reading messy chat messages.',
     },
-    next: 'A pilot next to the current Excel plan, then a mobile version.',
+    next: 'Server setup and a legal review of the texts, then a trial next to the current Excel plan, then a mobile view for the team.',
     sketch: true,
-    stack: 'React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express, PostgreSQL',
+    stack: 'React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Node.js, Express, PostgreSQL',
     links: [],
   },
   {
@@ -76,7 +76,7 @@ export const FEATURED: Project[] = [
     short:
       'A digital loyalty card for cafés that needs no app: guests scan a QR code and get a stamp card in Apple Wallet or the browser, owners see their customers and send campaigns. A team project where I wrote the spec and the architecture and build the full stack.',
     description:
-      'A digital loyalty card for cafés that needs no app. A guest scans a QR code, signs up in about half a minute and gets a stamp card in Apple Wallet or in the browser. The owner sees who the customers are, sends campaigns and sees what they bring in. In the team I wrote the product spec and the architecture, and I build the full stack. The design is approved and the first version is in development on a test setup with made-up data. I have moved most of my focus to the café app, but this one keeps moving.',
+      'A digital loyalty card for cafés that needs no app. A guest scans a QR code, signs up in about half a minute and gets a stamp card in Apple Wallet or in the browser. The owner sees who the customers are, sends campaigns and sees what they bring in. In the team I wrote the product spec and the architecture, and I build the full stack. The design is approved and the first version is in development on a test setup with made-up data. I have moved most of my focus to Tagbogen, but this one keeps moving.',
     parts: [
       { title: 'Wallet or web card', text: 'An Apple Wallet card, or a web card for everyone else, with a stamp view that fills up.' },
       { title: 'Scan at the counter', text: 'The barista scans the guest’s QR code from a phone.' },
