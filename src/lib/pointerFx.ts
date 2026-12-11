@@ -41,8 +41,8 @@ export function usePointerFx() {
         const r = btn.getBoundingClientRect()
         const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
         const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
-        btn.style.setProperty('--tx', `${Math.max(-1, Math.min(1, dx)) * 4}px`)
-        btn.style.setProperty('--ty', `${Math.max(-1, Math.min(1, dy)) * 3}px`)
+        btn.style.setProperty('--tx', `${Math.max(-1, Math.min(1, dx)) * 3}px`)
+        btn.style.setProperty('--ty', `${Math.max(-1, Math.min(1, dy)) * 2}px`)
       }
     }
     const onMove = (e: PointerEvent) => {

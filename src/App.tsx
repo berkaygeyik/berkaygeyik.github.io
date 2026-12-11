@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { DeskProvider, useDesk } from './lib/desk'
 import { useReveal } from './lib/reveal'
 import { usePointerFx } from './lib/pointerFx'
+import { useScrollFx } from './lib/scrollFx'
 import { Header } from './components/Header'
 import { Os } from './components/Os'
 import { WindowLayer } from './components/windows/WindowLayer'
@@ -17,6 +18,7 @@ function Site() {
   const { theme, toggleTheme, open } = useDesk()
   useReveal()
   usePointerFx()
+  useScrollFx()
 
   // a link to /#impressum opens the Impressum window
   useEffect(() => {
