@@ -337,7 +337,10 @@ h4 {
   border: 1.5px solid var(--line);
   border-radius: 1.1rem;
   box-shadow: var(--card-shadow);
-  /* a soft light that follows the pointer (see lib/pointerFx.ts): part of the card's own background, no extra layer or blend mode */
+}
+/* a soft light that follows the pointer, only on the window cards (class .spot, see WinCard and lib/pointerFx.ts).
+   It is part of the card's own background: no extra layer, no blend mode, and nothing that changes size or layout. */
+.card.spot {
   --spot: 0;
   background-image: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
@@ -347,7 +350,7 @@ h4 {
   transition: --spot 0.35s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .card:not(.win .card):hover {
+  .card.spot:not(.win .card):hover {
     --spot: 1;
   }
 }

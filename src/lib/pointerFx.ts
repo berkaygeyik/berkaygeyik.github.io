@@ -25,7 +25,7 @@ export function usePointerFx() {
       const e = last
       if (!e) return
       const t = e.target as HTMLElement | null
-      const card = t?.closest<HTMLElement>('.card:not(.win .card)') ?? null
+      const card = t?.closest<HTMLElement>('.card.spot:not(.win .card)') ?? null
       if (card) {
         const r = card.getBoundingClientRect()
         card.style.setProperty('--mx', `${e.clientX - r.left}px`)
