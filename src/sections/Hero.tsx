@@ -8,6 +8,7 @@ export function Hero() {
 
   return (
     <div className="relative isolate overflow-clip">
+      <div aria-hidden className="hero-glow" />
     <section
       id="top"
       className={
@@ -37,7 +38,7 @@ export function Hero() {
       </div>
 
       {!plain && (
-        <div className="relative h-[clamp(340px,92vw,520px)] sm:h-[clamp(420px,70vw,600px)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[min(calc(100svh-5rem),760px)]">
+        <div className="scroll-drift relative h-[clamp(340px,92vw,520px)] sm:h-[clamp(420px,70vw,600px)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[min(calc(100svh-5rem),760px)]">
           <Room />
         </div>
       )}

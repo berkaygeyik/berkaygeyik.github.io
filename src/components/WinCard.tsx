@@ -24,7 +24,7 @@ export function WinCard({
   as?: 'article' | 'div' | 'li'
 }) {
   return (
-    <Tag className={`card rv overflow-hidden ${className}`} style={{ '--tone': tone } as CSSProperties}>
+    <Tag className={`card rv overflow-clip ${className}`} style={{ '--tone': tone } as CSSProperties}>
       <div className="titlebar">
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="min-w-0 truncate">{file}</span>

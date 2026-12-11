@@ -12,7 +12,7 @@ export function Shots({ kind, shots, className = '', ratio = 'aspect-[2/1]' }: {
 
   if (!shots?.length || broken) {
     return (
-      <div className={`${ratio} overflow-hidden rounded-2xl border border-hair ${className}`}>
+      <div className={`${ratio} overflow-clip rounded-2xl border border-hair ${className}`}>
         <CoverArt kind={kind} />
       </div>
     )
